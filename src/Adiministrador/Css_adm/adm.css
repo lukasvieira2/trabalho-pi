@@ -270,6 +270,89 @@ a {
     color: var(--cor-secundaria);
 }
 
+/* Barra de Filtro e Busca */
+.card-filtro-pedidos {
+    background-color: var(--cor-fundo);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.filtro-busca {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.filtro-busca i {
+    position: absolute;
+    left: 14px;
+    color: var(--cor-secundaria);
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+.filtro-busca input[type="search"] {
+    width: 100%;
+    padding: 11px 14px 11px 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background-color: #FAF8F5;
+    color: var(--cor-titulo-principal);
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filtro-busca input[type="search"]::placeholder {
+    color: #8A8999;
+}
+
+.filtro-busca input[type="search"]:focus {
+    border-color: var(--cor-secundaria);
+    background-color: var(--cor-fundo);
+    box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12);
+}
+
+.filtro-status select {
+    min-width: 210px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background-color: var(--cor-header);
+    color: var(--cor-titulo-principal);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filtro-status select:focus {
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 /* Card da Tabela */
 .card-tabela {
     background-color: var(--cor-fundo);
@@ -393,5 +476,13 @@ tbody td {
 
     .grid-kpis {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    .filtro-busca,
+    .filtro-status,
+    .filtro-status select {
+        width: 100%;
     }
 }
