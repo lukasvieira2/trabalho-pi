@@ -6,6 +6,118 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../Css/carrinho.css">
     <script src="../../Javascript/carrinho.js" defer></script>
+    <style>
+        .opcoes-pagamento {
+            display: grid;
+            gap: 12px;
+        }
+
+        .opcao-pagamento {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 18px;
+            border: 1px solid rgba(70, 69, 84, 0.16);
+            border-radius: 8px;
+            background: var(--cor-fundo);
+            cursor: pointer;
+        }
+
+        .opcao-pagamento:has(input:checked) {
+            border-color: var(--cor-destaque);
+            background: var(--cor-fundo-icone);
+        }
+
+        .opcao-pagamento input {
+            margin-top: 4px;
+            accent-color: var(--cor-destaque);
+        }
+
+        .opcao-pagamento strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--cor-titulo);
+        }
+
+        .opcao-pagamento span {
+            font-size: 0.88rem;
+        }
+
+        .dados-cartao {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: -4px 0 4px;
+            padding: 16px;
+            border: 1px solid rgba(70, 69, 84, 0.16);
+            border-radius: 8px;
+            background: var(--cor-fundo);
+        }
+
+        .dados-cartao[hidden] {
+            display: none;
+        }
+
+        .campo-cartao {
+            display: grid;
+            gap: 6px;
+            color: var(--cor-texto);
+            font-size: 0.82rem;
+        }
+
+        .campo-cartao:first-child,
+        .campo-cartao:nth-child(2) {
+            grid-column: 1 / -1;
+        }
+
+        .campo-cartao input {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 10px;
+            border: 1px solid #d5d1c9;
+            border-radius: 4px;
+            color: var(--cor-texto);
+            font: inherit;
+        }
+
+        .botao-confirmar-pagamento {
+            width: 100%;
+            min-height: 48px;
+            margin-top: 8px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--cor-destaque);
+            color: var(--cor-fundo);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .botao-confirmar-pagamento:hover {
+            opacity: 0.92;
+        }
+
+        .resumo-pagamento {
+            align-self: start;
+        }
+
+        @media (max-width: 520px) {
+            .dados-cartao {
+                grid-template-columns: 1fr;
+            }
+
+            .campo-cartao:first-child,
+            .campo-cartao:nth-child(2) {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .resumo-pagamento {
+                order: 0;
+            }
+        }
+    </style>
     <title>Carrinho - Street Pulse</title>
 </head>
 <body>
@@ -14,10 +126,10 @@
             <span>Street<span class="marca-destaque">.</span>Pulse</span>
             <small>Moda urbana e estilo streetwear</small>
         </a>
-        <a class="voltar" href="../indexCliente.html">Continuar comprando</a>
+        <a class="voltar" id="link-voltar" href="../indexCliente.html">Continuar comprando</a>
     </header>
 
-    <main class="pagina-carrinho">
+    <main class="pagina-carrinho" id="pagina-carrinho">
         <div class="cabecalho-pagina">
             <span class="etiqueta">SUA SACOLA</span>
             <h1>Meu carrinho</h1>
@@ -46,5 +158,91 @@
             </aside>
         </div>
     </main>
+
+    <main class="pagina-carrinho" id="pagina-pagamento" hidden>
+        <div class="cabecalho-pagina">
+            <span class="etiqueta">PAGAMENTO</span>
+            <h1>Escolha a forma de pagamento</h1>
+            <p>Selecione como deseja pagar seu pedido.</p>
+        </div>
+
+        <div class="conteudo-carrinho">
+            <section class="opcoes-pagamento" aria-label="Opções de pagamento">
+                <label class="opcao-pagamento">
+                    <input type="radio" name="forma-pagamento" value="Pix">
+                    <span><strong>Pix</strong>Pagamento rápido e aprovação imediata.</span>
+                </label>
+                <label class="opcao-pagamento">
+                    <input type="radio" name="forma-pagamento" value="Cartão">
+                    <span><strong>Cartão</strong>Pague com seu cartão de crédito ou débito.</span>
+                </label>
+                <div class="dados-cartao" id="dados-cartao" hidden>
+                    <label class="campo-cartao">
+                        Número do cartão
+                        <input type="text" name="numero-cartao" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+                    </label>
+                    <label class="campo-cartao">
+                        Nome impresso no cartão
+                        <input type="text" name="nome-cartao" autocomplete="cc-name" placeholder="Nome como aparece no cartão">
+                    </label>
+                    <label class="campo-cartao">
+                        Validade
+                        <input type="text" name="validade-cartao" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA">
+                    </label>
+                    <label class="campo-cartao">
+                        CVV
+                        <input type="password" name="cvv-cartao" inputmode="numeric" autocomplete="cc-csc" placeholder="000">
+                    </label>
+                </div>
+                <label class="opcao-pagamento">
+                    <input type="radio" name="forma-pagamento" value="Boleto">
+                    <span><strong>Boleto</strong>Gere um boleto para pagar pelo seu banco.</span>
+                </label>
+            </section>
+
+            <aside class="resumo-pedido resumo-pagamento" aria-label="Resumo do pedido">
+                <h2>Resumo do pedido</h2>
+                <div class="linha-total">
+                    <strong>Total</strong>
+                    <strong id="total-pagamento">R$ 0,00</strong>
+                </div>
+                <button class="botao-confirmar-pagamento" type="button">Finalizar compra</button>
+                <p class="aviso-pagamento">A forma de pagamento será confirmada após a seleção.</p>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const etapaPagamento = new URLSearchParams(window.location.search).get('etapa') === 'pagamento';
+            const paginaCarrinho = document.getElementById('pagina-carrinho');
+            const paginaPagamento = document.getElementById('pagina-pagamento');
+            const linkVoltar = document.getElementById('link-voltar');
+            const botaoFinalizar = document.querySelector('.botao-finalizar');
+            const dadosCartao = document.getElementById('dados-cartao');
+            const opcoesPagamento = document.querySelector('.opcoes-pagamento');
+
+            if (etapaPagamento) {
+                paginaCarrinho.hidden = true;
+                paginaPagamento.hidden = false;
+                linkVoltar.href = window.location.pathname;
+                linkVoltar.textContent = 'Voltar ao carrinho';
+
+                const total = lerCarrinho().reduce((soma, produto) => soma + produto.preco * produto.quantidade, 0);
+                document.getElementById('total-pagamento').textContent = moeda.format(total);
+            }
+
+            opcoesPagamento?.addEventListener('change', (evento) => {
+                if (evento.target.name === 'forma-pagamento') {
+                    dadosCartao.hidden = evento.target.value !== 'Cartão';
+                }
+            });
+
+            botaoFinalizar?.addEventListener('click', () => {
+                if (botaoFinalizar.disabled) return;
+                window.location.href = `${window.location.pathname}?etapa=pagamento`;
+            });
+        });
+    </script>
 </body>
 </html>
