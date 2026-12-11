@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="src/Css/style.Css">
     <script src="src/Javascript/carrocel.js" defer></script>
     <script src="src/Javascript/carrinho.js" defer></script>
+    <script src="src/Javascript/wats.js" defer></script>
     <title>Street Pulse - Loja Virtual</title>
 </head>
 <body>
@@ -21,10 +22,10 @@
         <nav>
             <ul>
                 <li><a href="index.html">Início</a></li>
-                <li><a href="src/Pag/lancamentos.html">Lançamentos</a></li>
-                <li><a href="src/Pag/masculino.html">Masculino</a></li>
-                <li><a href="src/Pag/feminino.html">Feminino</a></li>
-                <li><a href="src/Pag/acessorio.html">Acessórios</a></li>
+                <li><a href="src/Pag/lancamentos3.html">Lançamentos</a></li>
+                <li><a href="src/Pag/Masculino3.html">Masculino</a></li>
+                <li><a href="src/Pag/feminino2.html">Feminino</a></li>
+                <li><a href="src/Pag/acessorio1.html">Acessórios</a></li>
             </ul>
         </nav>
 
@@ -271,25 +272,32 @@
             </div>
         </section>
 
-        <!-- Seção Newsletter -->
-        <section id="newsletter" class="newsletter-card">
+        <section id="atendimento-whatsapp" class="newsletter-card">
             <div class="icone-news">
-                <i class="fa-regular fa-envelope-open"></i>
+                <i class="fa-brands fa-whatsapp"></i>
             </div>
-            <h2>Fique por dentro dos Drops</h2>
-            <p>Cadastre seu e-mail para receber acesso antecipado às coleções limitadas e cupons exclusivos.</p>
-            <form action="#" method="post" class="form-news">
-                <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
-                <button type="submit" class="btn-principal">Cadastrar</button>
+            <h2>Tire suas dúvidas no WhatsApp</h2>
+            <p>Deixe seu nome, seu e-mail e sua pergunta para falar com a gente e tirar dúvidas.</p>
+
+            <form class="form-news" id="formWhatsapp" style="flex-direction: column; gap: 10px;">
+                <input type="text" id="nomeWhatsapp" name="nome" placeholder="Seu nome" required>
+                <input type="email" id="emailWhatsapp" name="email" placeholder="Seu e-mail (exemplo@email.com)" required>
+                <textarea id="perguntaWhatsapp" name="pergunta" rows="3" placeholder="Escreva sua pergunta ou dúvida..." required></textarea>
+                <button type="submit" class="btn-principal">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar dúvida no WhatsApp
+                </button>
             </form>
+            <p id="avisoWhatsapp" style="margin-top: 10px; font-size: 0.9rem;"></p>
         </section>
     </main>
 
     <footer>
         <div class="footer-grid">
             <section class="footer-col">
-                <h3>Street<span class="destaque">.</span>Pulse</h3>
+                <h3>Street <span class="destaque">Pulse</span></h3>
                 <p>Conectando cultura, música e estilo urbano desde 2026.</p>
+                <p>Nomes dos integrantes:</p>
+                <p>Lukas Vieira, Amanda, Rafael Menezes</p>
             </section>
 
             <nav class="footer-col">

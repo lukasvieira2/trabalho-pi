@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../Css/style.Css">
     <script src="../Javascript/carrocel.js" defer></script>
     <script src="../Javascript/carrinho.js" defer></script>
+    <script src="../Javascript/wats.js" defer></script>
     <title>Street Pulse - Loja Virtual</title>
 </head>
 <body>
@@ -271,17 +272,22 @@
             </div>
         </section>
 
-        <!-- Seção Newsletter -->
-        <section id="newsletter" class="newsletter-card">
+      <section id="atendimento-whatsapp" class="newsletter-card">
             <div class="icone-news">
-                <i class="fa-regular fa-envelope-open"></i>
+                <i class="fa-brands fa-whatsapp"></i>
             </div>
-            <h2>Fique por dentro dos Drops</h2>
-            <p>Cadastre seu e-mail para receber acesso antecipado às coleções limitadas e cupons exclusivos.</p>
-            <form action="#" method="post" class="form-news">
-                <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
-                <button type="submit" class="btn-principal">Cadastrar</button>
+            <h2>Tire suas dúvidas no WhatsApp</h2>
+            <p>Deixe seu nome, seu e-mail e sua pergunta para falar com a gente e tirar dúvidas.</p>
+
+            <form class="form-news" id="formWhatsapp" style="flex-direction: column; gap: 10px;">
+                <input type="text" id="nomeWhatsapp" name="nome" placeholder="Seu nome" required>
+                <input type="email" id="emailWhatsapp" name="email" placeholder="Seu e-mail (exemplo@email.com)" required>
+                <textarea id="perguntaWhatsapp" name="pergunta" rows="3" placeholder="Escreva sua pergunta ou dúvida..." required></textarea>
+                <button type="submit" class="btn-principal">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar dúvida no WhatsApp
+                </button>
             </form>
+            <p id="avisoWhatsapp" style="margin-top: 10px; font-size: 0.9rem;"></p>
         </section>
     </main>
 
@@ -297,10 +303,10 @@
             <nav class="footer-col">
                 <h4>Links Úteis</h4>
                 <ul>
-                    <li><a href="pag_cliente/pag_footer_cliente/sobre.html">Sobre Nós</a></li>
-                    <li><a href="pag_cliente/pag_footer_cliente/trocas.html">Política de Trocas e Devoluções</a></li>
-                    <li><a href="pag_cliente/pag_footer_cliente/prazos.html">Prazos de Entrega</a></li>
-                    <li><a href="pag_cliente/pag_footer_cliente/contato.html">Fale Conosco</a></li>
+                    <li><a href="pag_cliente/pag_footer_clliente/sobre.html">Sobre Nós</a></li>
+                    <li><a href="pag_cliente/pag_footer_clliente/trocas.html">Política de Trocas e Devoluções</a></li>
+                    <li><a href="pag_cliente/pag_footer_clliente/prazos.html">Prazos de Entrega</a></li>
+                    <li><a href="pag_cliente/pag_footer_clliente/contato.html">Fale Conosco</a></li>
                 </ul>
             </nav>
 

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="../../Css/style.Css">
-    <script src="../../Javascript/carrinho.js" defer></script>
+    <link rel="stylesheet" href="../Css/style.Css">
+    <script src="../Javascript/carrinho.js" defer></script>
     <title>Street Pulse - Lançamentos</title>
 </head>
 <body>
@@ -19,17 +19,17 @@
 
         <nav>
             <ul>
-                <li><a href="../index.html">Início</a></li>
-                <li><a href="lancamentos.html">Lançamentos</a></li>
-                <li><a href="masculino.html">Masculino</a></li>
-                <li><a href="feminino.html">Feminino</a></li>
-                <li><a href="acessorio.html">Acessórios</a></li>
+                <li><a href="../../index.html">Início</a></li>
+                <li><a href="lancamentos3.html">Lançamentos</a></li>
+                <li><a href="Masculino3.html">Masculino</a></li>
+                <li><a href="feminino2.html">Feminino</a></li>
+                <li><a href="acessorio1.html">Acessórios</a></li>
             </ul>
         </nav>
 
         <div class="acoes-usuario">
             <a href="carrinho.html" id="carrinho"><i class="fa-solid fa-cart-flatbed-suitcase"></i> Carrinho (<span data-contagem-carrinho>0</span>)</a>
-            <a href="#login" id="login"><i class="fa-regular fa-circle-user"></i> Login</a>
+            <a href="../Cliente/login_cliente.html" id="login"><i class="fa-regular fa-circle-user"></i> Login</a>
         </div>
     </header>
 
@@ -52,7 +52,7 @@
             </div>
 
             <div class="inicio-imagem">
-                <img src="../../Img/img_lancamentos/streetwear-feminino-.jpg" alt="Modelo apresentando a nova coleção Street Pulse 2026">
+                <img src="../Img/img_lancamentos/streetwear-feminino-.jpg" alt="Modelo apresentando a nova coleção Street Pulse 2026">
             </div>
         </section>
 
@@ -68,11 +68,11 @@
             <div class="grid-produtos">
 
                 <!-- Produto 1 -->
-                <article class="card-produto">
+                <article class="card-produto" id="lanc-1">
                     <div class="img-container">
                         <span class="tag-produto tag-azul">Novo</span>
 
-                        <img src="../../Img/img_lancamentos/cropped-street.PNG" alt="Camiseta oversized Street Pulse">
+                        <img src="../Img/img_lancamentos/cropped-street.PNG" alt="Modelo vestindo Cropped Preto Pulse">
                     </div>
 
                     <div class="info-produto">
@@ -86,7 +86,7 @@
                         <div class="preco-acao">
                             <span class="preco">R$ 119,90</span>
 
-                            <button type="button" class="btn-comprar">
+                            <button type="button" class="btn-comprar" data-id="lanc-1" data-nome="Cropped Preto Pulse">
                                 <i class="fa-solid fa-cart-plus"></i> Adicionar
                             </button>
                         </div>
@@ -94,11 +94,11 @@
                 </article>
 
                 <!-- Produto 2 -->
-                <article class="card-produto">
+                <article class="card-produto" id="lanc-2">
                     <div class="img-container">
                         <span class="tag-produto tag-verde">Lançamento</span>
 
-                        <img src="../../Img/img_lancamentos/camisa-oversized.PNG" alt="Calça cargo Urban bege">
+                        <img src="../Img/img_lancamentos/camisa-oversized.PNG" alt="Modelo vestindo Calça Cargo Urban">
                     </div>
 
                     <div class="info-produto">
@@ -112,7 +112,7 @@
                         <div class="preco-acao">
                             <span class="preco">R$ 229,90</span>
 
-                            <button type="button" class="btn-comprar">
+                            <button type="button" class="btn-comprar" data-id="lanc-2" data-nome="Calça Cargo Urban">
                                 <i class="fa-solid fa-cart-plus"></i> Adicionar
                             </button>
                         </div>
@@ -120,11 +120,11 @@
                 </article>
 
                 <!-- Produto 3 -->
-                <article class="card-produto">
+                <article class="card-produto" id="lanc-3">
                     <div class="img-container">
                         <span class="tag-produto tag-laranja">Nova Coleção</span>
 
-                        <img src="../../Img/img_lancamentos/hoodie-heavy.PNG" alt="Moletom Hoodie Street Pulse">
+                        <img src="../Img/img_lancamentos/hoodie-heavy.PNG" alt="Modelo vestindo Moletom Hoodie Heavy">
                     </div>
 
                     <div class="info-produto">
@@ -138,7 +138,7 @@
                         <div class="preco-acao">
                             <span class="preco">R$ 279,90</span>
 
-                            <button type="button" class="btn-comprar">
+                            <button type="button" class="btn-comprar" data-id="lanc-3" data-nome="Moletom Hoodie Heavy">
                                 <i class="fa-solid fa-cart-plus"></i> Adicionar
                             </button>
                         </div>
@@ -146,11 +146,11 @@
                 </article>
 
                 <!-- Produto 4 -->
-                <article class="card-produto">
+                <article class="card-produto" id="lanc-4">
                     <div class="img-container">
                         <span class="tag-produto tag-azul">Exclusivo</span>
 
-                        <img src="../../Img/img_lancamentos/Boné Street Pulse Verde Escuro.png" alt="Boné Street Pulse verde escuro">
+                        <img src="../Img/img_lancamentos/Boné Street Pulse Verde Escuro.png" alt="Modelo com Boné Dad Hat Logo">
                     </div>
 
                     <div class="info-produto">
@@ -164,7 +164,111 @@
                         <div class="preco-acao">
                             <span class="preco">R$ 89,90</span>
 
-                            <button type="button" class="btn-comprar">
+                            <button type="button" class="btn-comprar" data-id="lanc-4" data-nome="Boné Dad Hat Logo">
+                                <i class="fa-solid fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Produto 5 -->
+                <article class="card-produto" id="lanc-5">
+                    <div class="img-container">
+                        <span class="tag-produto tag-verde">Drop Modelo</span>
+
+                        <img src="../Img/img_inicio/modelo_mulher_1.jpg" alt="Modelo feminina usando look streetwear 1">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Look Street Drop 01</h3>
+
+                        <p>
+                            Composição urbana com caimento solto e estilo
+                            marcante para o dia a dia.
+                        </p>
+
+                        <div class="preco-acao">
+                            <span class="preco">R$ 249,90</span>
+
+                            <button type="button" class="btn-comprar" data-id="lanc-5" data-nome="Look Street Drop 01">
+                                <i class="fa-solid fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Produto 6 -->
+                <article class="card-produto" id="lanc-6">
+                    <div class="img-container">
+                        <span class="tag-produto tag-laranja">Drop Modelo</span>
+
+                        <img src="../Img/img_inicio/modelo_mulher_2.jpg" alt="Modelo feminina usando look streetwear 2">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Look Street Drop 02</h3>
+
+                        <p>
+                            Visual moderno com proposta autêntica e conforto
+                            para diferentes ocasiões.
+                        </p>
+
+                        <div class="preco-acao">
+                            <span class="preco">R$ 259,90</span>
+
+                            <button type="button" class="btn-comprar" data-id="lanc-6" data-nome="Look Street Drop 02">
+                                <i class="fa-solid fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Produto 7 -->
+                <article class="card-produto" id="lanc-7">
+                    <div class="img-container">
+                        <span class="tag-produto tag-azul">Drop Modelo</span>
+
+                        <img src="../Img/img_inicio/modelo_mulher_3.jpg" alt="Modelo feminina usando look streetwear 3">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Look Street Drop 03</h3>
+
+                        <p>
+                            Peça-chave da coleção com estética urbana e
+                            acabamento pensado para o cotidiano.
+                        </p>
+
+                        <div class="preco-acao">
+                            <span class="preco">R$ 239,90</span>
+
+                            <button type="button" class="btn-comprar" data-id="lanc-7" data-nome="Look Street Drop 03">
+                                <i class="fa-solid fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Produto 8 -->
+                <article class="card-produto" id="lanc-8">
+                    <div class="img-container">
+                        <span class="tag-produto tag-verde">Drop Modelo</span>
+
+                        <img src="../Img/img_inicio/modelo_mulher_4.jpg" alt="Modelo feminina usando look streetwear 4">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Look Street Drop 04</h3>
+
+                        <p>
+                            Estilo streetwear equilibrando atitude, leveza
+                            e presença em qualquer look.
+                        </p>
+
+                        <div class="preco-acao">
+                            <span class="preco">R$ 269,90</span>
+
+                            <button type="button" class="btn-comprar" data-id="lanc-8" data-nome="Look Street Drop 04">
                                 <i class="fa-solid fa-cart-plus"></i> Adicionar
                             </button>
                         </div>
@@ -188,24 +292,17 @@
                 as novidades, coleções e lançamentos exclusivos da Street Pulse.
             </p>
 
-            <form action="#" method="post" class="form-news">
-                <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
-
-                <button type="submit" class="btn-principal">
-                    Cadastrar
-                </button>
-            </form>
-
-        </section>
+           
 
     </main>
 
     <footer>
         <div class="footer-grid">
-
-            <section class="footer-col">
-                <h3>Street<span class="destaque">.</span>Pulse</h3>
+             <section class="footer-col">
+                <h3>Street <span class="destaque">Pulse</span></h3>
                 <p>Conectando cultura, música e estilo urbano desde 2026.</p>
+                <p>Nomes dos integrantes:</p>
+                <p>Lukas Vieira, Amanda , Rafael Menezes</p>
             </section>
 
             <nav class="footer-col">
@@ -224,7 +321,6 @@
                 <p><i class="fa-brands fa-whatsapp"></i> (61) 9 9284-6666</p>
                 <p><i class="fa-regular fa-clock"></i> Seg a Sex, das 9h às 18h</p>
             </section>
-
         </div>
 
         <div class="footer-bottom">

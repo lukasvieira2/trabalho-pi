@@ -4,20 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="../../Css/carrinho.css">
+    <link rel="stylesheet" href="../../Css/style.Css">
     <script src="../../Javascript/carrinho.js" defer></script>
     <script src="../../Javascript/cupom_carrinho.js" defer></script>
     <title>Carrinho - Street Pulse</title>
 </head>
 <body>
-    <header class="topo">
-        <a class="marca" href="../indexCliente.html" aria-label="Street Pulse, página inicial">
+    <header>
+       <a class="marca" href="../indexCliente.html" aria-label="Street Pulse, página inicial">
             <span>Street<span class="marca-destaque">.</span>Pulse</span>
             <small>Moda urbana e estilo streetwear</small>
         </a>
-        <a class="voltar" id="link-voltar" href="../indexCliente.html">Continuar comprando</a>
-    </header>
 
+        <nav>
+            <ul>
+                <li><a href="../indexCliente.html">Início</a></li>
+                <li><a href="lancamentos.html">Lançamentos</a></li>
+                <li><a href="Masculino.html">Masculino</a></li>
+                <li><a href="feminino.html">Feminino</a></li>
+                <li><a href="acessorio.html">Acessórios</a></li>
+            </ul>
+        </nav>
+
+        <div class="acoes-usuario">
+            
+            <a href="perfil.html" id="login"><i class="fa-solid fa-circle-user"></i> Perfil</a>
+        </div>
+    </header>
+ 
     <main class="pagina-carrinho" id="pagina-carrinho">
         <div class="cabecalho-pagina">
             <span class="etiqueta">SUA SACOLA</span>
@@ -68,8 +84,12 @@
                     <strong>Total</strong>
                     <strong id="total">R$ 0,00</strong>
                 </div>
+                <div>
+                <a class="voltar" id="link-voltar" href="../indexCliente.html">Continuar comprando</a>
+                </div> <br>
                 <button class="botao-finalizar" href="pagamentos.html" type="button" disabled>Finalizar compra</button>
                 <p class="aviso-pagamento">O frete será calculado na próxima etapa.</p>
+                
             </aside>
         </div>
     </main>

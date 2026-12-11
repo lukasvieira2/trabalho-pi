@@ -468,3 +468,14 @@ footer {
 .btn-toggle-senha:hover {
     color: var(--borda-painel, var(--cor-secundaria));
 }
+.card-dados-perfil {
+    max-height: 620px;
+    display: flex;
+    flex-direction: column;
+}
+
+#lista-meus-pedidos {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 6px;
+}

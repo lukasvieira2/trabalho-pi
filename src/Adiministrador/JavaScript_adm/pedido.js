@@ -5,6 +5,8 @@
     }
 
     const CHAVE_STORAGE = "streetPulsePedidos"
+    const CHAVE_AVALIACOES = "streetPulseAvaliacoes"
+
     const corpoTabela = secaoPedidos.querySelector("tbody")
     const badgePaginacao = secaoPedidos.querySelector(".badge-paginacao")
     const inputBusca = document.getElementById("busca-pedido")
@@ -14,6 +16,35 @@
     const kpiAguardandoEnvio = document.querySelector(".kpi-laranja .kpi-valor")
     const kpiEntregues = document.querySelector(".kpi-verde .kpi-valor")
     const kpiValorPedidos = document.querySelector(".kpi-azul .kpi-valor")
+
+    let selectEstrelas = document.getElementById("filtro-estrelas-select")
+    if (!selectEstrelas && selectStatus?.parentElement) {
+        selectEstrelas = document.createElement("select")
+        selectEstrelas.id = "filtro-estrelas-select"
+        selectEstrelas.setAttribute("aria-label", "Filtrar por quantidade de estrelas")
+        selectEstrelas.style.cssText = `
+            min-width: 170px;
+            padding: 11px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.14);
+            background-color: #FAF8F5;
+            color: #000000;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            display: none;
+        `
+        selectEstrelas.innerHTML = `
+            <option value="todas">Todas as estrelas</option>
+            <option value="5">Só 5 estrelas</option>
+            <option value="4">Só 4 estrelas</option>
+            <option value="3">Só 3 estrelas</option>
+            <option value="2">Só 2 estrelas</option>
+            <option value="1">Só 1 estrela</option>
+        `
+        selectStatus.parentElement.appendChild(selectEstrelas)
+    }
 
     const pedidosIniciais = [
         {
@@ -62,9 +93,23 @@
                 return [...pedidosIniciais]
             }
             const lista = JSON.parse(raw)
-            return Array.isArray(lista) ? lista : []
+            if (!Array.isArray(lista)) {
+                return [...pedidosIniciais]
+            }
+            return lista
         } catch {
-            return []
+            return [...pedidosIniciais]
+        }
+    }
+
+    function lerAvaliacoes() {
+        try {
+            const raw = localStorage.getItem(CHAVE_AVALIACOES)
+            if (!raw) return {}
+            const parsed = JSON.parse(raw)
+            return parsed && typeof parsed === "object" ? parsed : {}
+        } catch {
+            return {}
         }
     }
 
@@ -84,7 +129,7 @@
             return itens
                 .map((item) => {
                     if (typeof item === "string") return item
-                    const qtd = item?.quantidade || 1
+                    const qtd = item?.quantidade || item?.qtd || 1
                     const nome = item?.nome || "Item"
                     return `${qtd}x ${nome}`
                 })
@@ -99,6 +144,45 @@
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
+    }
+
+    function obterAvaliacaoPedido(pedido, indiceReal, avaliacoesMap) {
+        const codigo = String(pedido?.codigo || "").trim()
+        const codigoUpper = codigo.toUpperCase()
+        if (codigoUpper && avaliacoesMap[codigoUpper]) {
+            return avaliacoesMap[codigoUpper]
+        }
+        if (codigo && avaliacoesMap[codigo]) {
+            return avaliacoesMap[codigo]
+        }
+        const chaveFallback = `PEDIDO-${indiceReal}`
+        if (avaliacoesMap[chaveFallback]) {
+            return avaliacoesMap[chaveFallback]
+        }
+        if (pedido?.avaliacao && typeof pedido.avaliacao === "object") {
+            return pedido.avaliacao
+        }
+        if (pedido?.estrelas !== undefined) {
+            return {
+                estrelas: pedido.estrelas,
+                comentario: pedido.comentario || ""
+            }
+        }
+        return null
+    }
+
+    function obterNota(avaliacao) {
+        const nota = Number(avaliacao?.estrelas ?? avaliacao?.nota ?? 0)
+        return Number.isFinite(nota) ? nota : 0
+    }
+
+    function renderizarEstrelasSomenteLeitura(nota) {
+        const qtd = Math.max(0, Math.min(5, Number(nota || 0)))
+        let estrelas = ""
+        for (let i = 1; i <= 5; i++) {
+            estrelas += `<span style="color:${i <= qtd ? "#f59e0b" : "#d1d5db"};font-size:1.05rem;">★</span>`
+        }
+        return estrelas
     }
 
     function obterBadgeStatus(status) {
@@ -160,19 +244,39 @@
 
     function renderizarPedidos() {
         const todosPedidos = lerPedidos()
+        const avaliacoesMap = lerAvaliacoes()
         atualizarKpis(todosPedidos)
 
         const termo = (inputBusca ? inputBusca.value : "").trim().toLowerCase()
-        const statusSelecionado = selectStatus ? selectStatus.value : "todos"
+        const statusSelecionado = String(selectStatus ? selectStatus.value : "todos").trim()
+        const statusLower = statusSelecionado.toLowerCase()
+        const modoEstrelas = statusLower === "estrelas" || statusLower.includes("estrel")
+        const estrelaFiltro = selectEstrelas ? selectEstrelas.value : "todas"
+
+        if (selectEstrelas) {
+            selectEstrelas.style.display = modoEstrelas ? "inline-block" : "none"
+        }
 
         const filtrados = todosPedidos
-            .map((pedido, indiceReal) => ({ pedido, indiceReal }))
-            .filter(({ pedido }) => {
-                const matchStatus = statusSelecionado === "todos" || pedido.status === statusSelecionado
+            .map((pedido, indiceReal) => ({
+                pedido,
+                indiceReal,
+                avaliacao: obterAvaliacaoPedido(pedido, indiceReal, avaliacoesMap)
+            }))
+            .filter(({ pedido, avaliacao }) => {
+                const nota = obterNota(avaliacao)
+
+                if (modoEstrelas) {
+                    if (nota <= 0) return false
+                    if (estrelaFiltro !== "todas" && nota !== Number(estrelaFiltro)) return false
+                } else if (statusSelecionado !== "todos" && pedido.status !== statusSelecionado) {
+                    return false
+                }
+
                 const itensTexto = formatarItens(pedido.itens)
-                const texto = `${pedido.codigo || ""} ${pedido.cliente || ""} ${itensTexto} ${pedido.pagamento || ""}`.toLowerCase()
-                const matchBusca = !termo || texto.includes(termo)
-                return matchStatus && matchBusca
+                const textoAvaliacao = `${nota || ""} ${avaliacao?.comentario || ""}`
+                const texto = `${pedido.codigo || ""} ${pedido.cliente || ""} ${itensTexto} ${pedido.pagamento || ""} ${textoAvaliacao}`.toLowerCase()
+                return !termo || texto.includes(termo)
             })
 
         if (badgePaginacao) {
@@ -199,12 +303,33 @@
         }
 
         corpoTabela.innerHTML = filtrados
-            .map(({ pedido, indiceReal }) => {
+            .map(({ pedido, indiceReal, avaliacao }) => {
                 const seguinte = proximoStatus(pedido.status)
                 const itensTexto = formatarItens(pedido.itens)
                 const detalhePagamento = pedido.pagamento
                     ? `<br><small style="color:#6b7280;">${escaparHtml(pedido.pagamento)}</small>`
                     : ""
+
+                const nota = obterNota(avaliacao)
+                const comentario = String(avaliacao?.comentario || "").trim()
+                const temAvaliacao = nota > 0 || comentario.length > 0
+
+                const blocoAvaliacao = modoEstrelas
+                    ? (nota > 0 ? `<div style="margin-top:6px;">${renderizarEstrelasSomenteLeitura(nota)}</div>` : "")
+                    : (temAvaliacao
+                        ? `
+                            <div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#FAF8F5;border:1px solid rgba(0,0,0,0.08);">
+                                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                    ${renderizarEstrelasSomenteLeitura(nota || 5)}
+                                    <strong style="font-size:0.78rem;color:#464554;">(${nota || 5}/5)</strong>
+                                </div>
+                                ${comentario
+                                    ? `<p style="margin-top:4px;font-size:0.84rem;color:#111827;line-height:1.35;">“${escaparHtml(comentario)}”</p>`
+                                    : `<p style="margin-top:4px;font-size:0.78rem;color:#7A798A;">Sem comentário escrito.</p>`
+                                }
+                            </div>
+                        `
+                        : `<br><small style="color:#8A8999;">Sem avaliação ainda</small>`)
 
                 const botaoAvancar = seguinte
                     ? `<button
@@ -221,7 +346,10 @@
                     <tr>
                         <td><strong>${escaparHtml(pedido.codigo || `#${indiceReal + 1}`)}</strong></td>
                         <td>${escaparHtml(pedido.cliente || "Cliente Street Pulse")}</td>
-                        <td>${escaparHtml(itensTexto)}</td>
+                        <td>
+                            <div>${escaparHtml(itensTexto)}</div>
+                            ${blocoAvaliacao}
+                        </td>
                         <td><strong>${formatarMoeda(pedido.total)}</strong>${detalhePagamento}</td>
                         <td>${obterBadgeStatus(pedido.status)}</td>
                         <td>${escaparHtml(pedido.data || "—")}</td>
@@ -250,6 +378,10 @@
 
     if (selectStatus) {
         selectStatus.addEventListener("change", renderizarPedidos)
+    }
+
+    if (selectEstrelas) {
+        selectEstrelas.addEventListener("change", renderizarPedidos)
     }
 
     if (corpoTabela) {
@@ -281,7 +413,7 @@
     }
 
     window.addEventListener("storage", (evento) => {
-        if (evento.key === CHAVE_STORAGE) {
+        if (evento.key === CHAVE_STORAGE || evento.key === CHAVE_AVALIACOES) {
             renderizarPedidos()
         }
     })

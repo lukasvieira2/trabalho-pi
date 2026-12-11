@@ -17,7 +17,10 @@ function obterCaminhoLogin() {
     if (pathname.includes('/pag_cliente/')) {
         return '../login_cliente.html'
     }
-    return 'login_cliente.html'
+    if (pathname.includes('/src/Pag/')) {
+        return '../Cliente/login_cliente.html'
+    }
+    return 'src/Cliente/login_cliente.html'
 }
 
 function obterCaminhoFrete() {
@@ -28,29 +31,101 @@ function obterCaminhoFrete() {
     if (pathname.includes('/pag_cliente/')) {
         return 'frete.html'
     }
+    if (pathname.includes('/src/Pag/')) {
+        return '../Cliente/pag_cliente/frete.html'
+    }
     return 'src/Cliente/pag_cliente/frete.html'
 }
 
-function exigirLoginAoAdicionar(botao) {
-    const cartao = botao.closest('.card-produto')
-    const alvo = cartao?.querySelector('.preco-acao') || botao.parentElement
+function abrirPopupLogin() {
+    let overlay = document.getElementById('popup-login-carrinho')
 
-    if (alvo && !alvo.querySelector('.aviso-login-produto')) {
-        const aviso = document.createElement('p')
-        aviso.className = 'aviso-login-produto'
-        aviso.style.marginTop = '8px'
-        aviso.style.fontSize = '0.85rem'
-        aviso.style.color = '#d97706'
-        aviso.append('Faça login para adicionar ao carrinho. ')
+    if (!overlay) {
+        overlay = document.createElement('div')
+        overlay.id = 'popup-login-carrinho'
+        Object.assign(overlay.style, {
+            position: 'fixed',
+            inset: '0',
+            backgroundColor: 'rgba(0, 0, 0, 0.6)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: '9999',
+            padding: '16px'
+        })
 
-        const link = document.createElement('a')
-        link.href = obterCaminhoLogin()
-        link.textContent = 'Entrar'
-        link.style.textDecoration = 'underline'
-        aviso.append(link)
+        const caixa = document.createElement('div')
+        Object.assign(caixa.style, {
+            backgroundColor: '#ffffff',
+            color: '#111827',
+            borderRadius: '12px',
+            maxWidth: '400px',
+            width: '100%',
+            padding: '24px',
+            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.25)',
+            textAlign: 'center',
+            fontFamily: 'inherit'
+        })
 
-        alvo.append(aviso)
+        const titulo = document.createElement('h3')
+        titulo.textContent = 'Login necessário'
+        titulo.style.margin = '0 0 10px'
+        titulo.style.fontSize = '1.25rem'
+
+        const texto = document.createElement('p')
+        texto.textContent = 'Você precisa fazer login na sua conta para adicionar seus itens ao pedido e finalizar a compra.'
+        texto.style.margin = '0 0 20px'
+        texto.style.fontSize = '0.95rem'
+        texto.style.lineHeight = '1.5'
+        texto.style.color = '#4b5563'
+
+        const acoes = document.createElement('div')
+        acoes.style.display = 'flex'
+        acoes.style.gap = '10px'
+        acoes.style.justifyContent = 'center'
+
+        const btnFechar = document.createElement('button')
+        btnFechar.type = 'button'
+        btnFechar.textContent = 'Fechar'
+        Object.assign(btnFechar.style, {
+            padding: '10px 16px',
+            borderRadius: '8px',
+            border: '1px solid #d1d5db',
+            backgroundColor: '#f9fafb',
+            color: '#374151',
+            cursor: 'pointer',
+            fontWeight: '600'
+        })
+        btnFechar.addEventListener('click', () => {
+            overlay.style.display = 'none'
+        })
+
+        const btnLogin = document.createElement('a')
+        btnLogin.href = obterCaminhoLogin()
+        btnLogin.textContent = 'Fazer login'
+        Object.assign(btnLogin.style, {
+            padding: '10px 18px',
+            borderRadius: '8px',
+            backgroundColor: '#111827',
+            color: '#ffffff',
+            textDecoration: 'none',
+            fontWeight: '600'
+        })
+
+        acoes.append(btnFechar, btnLogin)
+        caixa.append(titulo, texto, acoes)
+        overlay.append(caixa)
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                overlay.style.display = 'none'
+            }
+        })
+
+        document.body.append(overlay)
     }
+
+    overlay.style.display = 'flex'
 }
 
 function lerCarrinho() {
@@ -79,7 +154,7 @@ function atualizarResumo(produtos) {
     if (campoTotal) campoTotal.textContent = moeda.format(subtotal)
 
     if (botaoFinalizar) {
-        botaoFinalizar.disabled = produtos.length === 0 || !usuarioEstaLogado()
+        botaoFinalizar.disabled = produtos.length === 0
     }
 }
 
@@ -161,11 +236,6 @@ function salvarCarrinho(produtos) {
 
 document.querySelectorAll('.btn-comprar').forEach((botao) => {
     botao.addEventListener('click', () => {
-        if (!usuarioEstaLogado()) {
-            exigirLoginAoAdicionar(botao)
-            return
-        }
-
         const cartao = botao.closest('.card-produto')
         const nome = cartao?.querySelector('.info-produto h3')?.textContent.trim()
         const textoPreco = cartao?.querySelector('.preco')?.textContent || ''
@@ -233,22 +303,13 @@ const botaoFinalizar = document.querySelector('.botao-finalizar')
 if (botaoFinalizar) {
     botaoFinalizar.addEventListener('click', () => {
         const itensAtuais = lerCarrinho()
-        if (!usuarioEstaLogado() || itensAtuais.length === 0) return
+        if (itensAtuais.length === 0) return
+
+        if (!usuarioEstaLogado()) {
+            abrirPopupLogin()
+            return
+        }
+
         window.location.href = obterCaminhoFrete()
     })
-
-    if (!usuarioEstaLogado()) {
-        botaoFinalizar.disabled = true
-
-        const avisoLogin = document.createElement('p')
-        avisoLogin.className = 'aviso-pagamento'
-        avisoLogin.append('Entre na sua conta para finalizar a compra. ')
-
-        const linkLogin = document.createElement('a')
-        linkLogin.href = obterCaminhoLogin()
-        linkLogin.textContent = 'Fazer login'
-        avisoLogin.append(linkLogin)
-
-        botaoFinalizar.insertAdjacentElement('afterend', avisoLogin)
-    }
 }

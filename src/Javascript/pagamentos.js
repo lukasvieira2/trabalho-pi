@@ -323,12 +323,23 @@ window.addEventListener('DOMContentLoaded', () => {
             ? `Cartão (${modalidadeCartao})`
             : formaSelecionada
 
+        const itensArray = Array.isArray(carrinho) ? carrinho : []
+        const itensDetalhados = itensArray.map((item) => ({
+            codigo: item?.codigo || '',
+            nome: item?.nome || 'Produto',
+            quantidade: Number(item?.quantidade || item?.qtd || 1),
+            preco: Number(item?.preco || item?.valor || 0),
+            imagem: item?.imagem || item?.img || item?.foto || ''
+        }))
+
         const novoPedido = {
             codigo: `#SP-${Math.floor(1000 + Math.random() * 9000)}`,
             cliente: clienteLogado.nome || clienteLogado.email || 'Cliente Street Pulse',
-            itens: carrinho.map((item) => `${item.quantidade}x ${item.nome}`).join(', '),
+            itens: itensDetalhados.map((item) => `${item.quantidade}x ${item.nome}`).join(', '),
+            itensDetalhados,
             subtotal,
             frete: valorFrete,
+            prazo: freteSalvo?.prazo || (freteSalvo?.modalidade === 'retirada' ? 'Retirada em Asa Sul - Brasília/DF' : ''),
             detalhesFrete: freteSalvo,
             cupom: codigoCupom || null,
             desconto: valorDesconto,
@@ -340,7 +351,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
         pedidos.unshift(novoPedido)
         localStorage.setItem('streetPulsePedidos', JSON.stringify(pedidos))
-        baixarEstoqueProdutos(carrinho)
+        baixarEstoqueProdutos(itensArray)
         localStorage.removeItem('streetPulseCarrinho')
         localStorage.removeItem('streetPulseFrete')
         localStorage.removeItem('streetPulseCupomAplicado')
