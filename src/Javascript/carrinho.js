@@ -3,7 +3,7 @@ const chaveSessaoCliente = 'streetPulseClienteLogado'
 const moeda = new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL'
-});
+})
 
 function usuarioEstaLogado() {
     return Boolean(sessionStorage.getItem(chaveSessaoCliente))
@@ -20,21 +20,32 @@ function obterCaminhoLogin() {
     return 'login_cliente.html'
 }
 
+function obterCaminhoFrete() {
+    const pathname = window.location.pathname.replace(/\\/g, '/')
+    if (pathname.includes('/pag_footer_cliente/') || pathname.includes('/pag_footer_clliente/')) {
+        return '../pag_cliente/frete.html'
+    }
+    if (pathname.includes('/pag_cliente/')) {
+        return 'frete.html'
+    }
+    return 'src/Cliente/pag_cliente/frete.html'
+}
+
 function exigirLoginAoAdicionar(botao) {
-    const cartao = botao.closest('.card-produto');
-    const alvo = cartao?.querySelector('.preco-acao') || botao.parentElement;
+    const cartao = botao.closest('.card-produto')
+    const alvo = cartao?.querySelector('.preco-acao') || botao.parentElement
 
     if (alvo && !alvo.querySelector('.aviso-login-produto')) {
-        const aviso = document.createElement('p');
-        aviso.className = 'aviso-login-produto';
-        aviso.style.marginTop = '8px';
-        aviso.style.fontSize = '0.85rem';
-        aviso.style.color = '#d97706';
+        const aviso = document.createElement('p')
+        aviso.className = 'aviso-login-produto'
+        aviso.style.marginTop = '8px'
+        aviso.style.fontSize = '0.85rem'
+        aviso.style.color = '#d97706'
         aviso.append('Faça login para adicionar ao carrinho. ')
 
         const link = document.createElement('a')
-        link.href = obterCaminhoLogin();
-        link.textContent = 'Entrar';
+        link.href = obterCaminhoLogin()
+        link.textContent = 'Entrar'
         link.style.textDecoration = 'underline'
         aviso.append(link)
 
@@ -74,7 +85,7 @@ function atualizarResumo(produtos) {
 
 function renderizarCarrinho(produtos) {
     const lista = document.getElementById('lista-produtos')
-    if (!lista) return;
+    if (!lista) return
 
     lista.replaceChildren()
 
@@ -92,22 +103,22 @@ function renderizarCarrinho(produtos) {
         estadoVazio.append(mensagem, link)
         lista.append(estadoVazio)
         atualizarResumo(produtos)
-        return;
+        return
     }
 
     produtos.forEach((produto, indice) => {
         const item = document.createElement('article')
-        item.className = 'produto';
+        item.className = 'produto'
 
         const imagem = document.createElement('img')
-        imagem.src = produto.imagem;
-        imagem.alt = produto.nome;
+        imagem.src = produto.imagem
+        imagem.alt = produto.nome
 
         const detalhes = document.createElement('div')
         detalhes.className = 'detalhes-produto'
 
         const nome = document.createElement('h2')
-        nome.textContent = produto.nome;
+        nome.textContent = produto.nome
 
         const descricao = document.createElement('p')
         descricao.textContent = `Preço unitário: ${moeda.format(produto.preco)}`
@@ -137,28 +148,28 @@ function renderizarCarrinho(produtos) {
         detalhes.append(nome, descricao, rotulo, quantidade, remover)
         item.append(imagem, detalhes, preco)
         lista.append(item)
-    });
+    })
 
     atualizarResumo(produtos)
 }
 
 function salvarCarrinho(produtos) {
     localStorage.setItem(chaveCarrinho, JSON.stringify(produtos))
-    atualizarContagem(produtos);
-    renderizarCarrinho(produtos);
+    atualizarContagem(produtos)
+    renderizarCarrinho(produtos)
 }
 
 document.querySelectorAll('.btn-comprar').forEach((botao) => {
     botao.addEventListener('click', () => {
         if (!usuarioEstaLogado()) {
             exigirLoginAoAdicionar(botao)
-            return;
+            return
         }
 
-        const cartao = botao.closest('.card-produto');
+        const cartao = botao.closest('.card-produto')
         const nome = cartao?.querySelector('.info-produto h3')?.textContent.trim()
         const textoPreco = cartao?.querySelector('.preco')?.textContent || ''
-        const imagem = cartao?.querySelector('.img-container img');
+        const imagem = cartao?.querySelector('.img-container img')
         const preco = Number(textoPreco.replace(/[^\d,]/g, '').replace(',', '.'))
 
         if (!nome || !imagem || !Number.isFinite(preco) || preco <= 0) return
@@ -178,17 +189,17 @@ document.querySelectorAll('.btn-comprar').forEach((botao) => {
                 preco,
                 imagem: urlImagem,
                 quantidade: 1
-            });
+            })
         }
 
-        salvarCarrinho(produtos);
+        salvarCarrinho(produtos)
         const conteudoOriginal = botao.innerHTML
         botao.textContent = 'Adicionado'
         window.setTimeout(() => {
             botao.innerHTML = conteudoOriginal
-        }, 1000);
-    });
-});
+        }, 1000)
+    })
+})
 
 const listaCarrinho = document.getElementById('lista-produtos')
 if (listaCarrinho) {
@@ -196,22 +207,22 @@ if (listaCarrinho) {
         if (!evento.target.matches('input[data-item-id]')) return
 
         const quantidade = Math.max(1, Number.parseInt(evento.target.value, 10) || 1)
-        const produtos = lerCarrinho();
+        const produtos = lerCarrinho()
         const produto = produtos.find((item) => item.id === evento.target.dataset.itemId)
 
         if (produto) {
             produto.quantidade = quantidade
             salvarCarrinho(produtos)
         }
-    });
+    })
 
     listaCarrinho.addEventListener('click', (evento) => {
         const botaoRemover = evento.target.closest('button[data-item-id]')
-        if (!botaoRemover) return;
+        if (!botaoRemover) return
 
         const produtos = lerCarrinho().filter((produto) => produto.id !== botaoRemover.dataset.itemId)
-        salvarCarrinho(produtos);
-    });
+        salvarCarrinho(produtos)
+    })
 }
 
 const produtosSalvos = lerCarrinho()
@@ -219,17 +230,25 @@ atualizarContagem(produtosSalvos)
 renderizarCarrinho(produtosSalvos)
 
 const botaoFinalizar = document.querySelector('.botao-finalizar')
-if (botaoFinalizar && !usuarioEstaLogado()) {
-    botaoFinalizar.disabled = true;
+if (botaoFinalizar) {
+    botaoFinalizar.addEventListener('click', () => {
+        const itensAtuais = lerCarrinho()
+        if (!usuarioEstaLogado() || itensAtuais.length === 0) return
+        window.location.href = obterCaminhoFrete()
+    })
 
-    const avisoLogin = document.createElement('p')
-    avisoLogin.className = 'aviso-pagamento';
-    avisoLogin.append('Entre na sua conta para finalizar a compra. ')
+    if (!usuarioEstaLogado()) {
+        botaoFinalizar.disabled = true
 
-    const linkLogin = document.createElement('a')
-    linkLogin.href = obterCaminhoLogin();
-    linkLogin.textContent = 'Fazer login'
-    avisoLogin.append(linkLogin);
+        const avisoLogin = document.createElement('p')
+        avisoLogin.className = 'aviso-pagamento'
+        avisoLogin.append('Entre na sua conta para finalizar a compra. ')
 
-    botaoFinalizar.insertAdjacentElement('afterend', avisoLogin)
+        const linkLogin = document.createElement('a')
+        linkLogin.href = obterCaminhoLogin()
+        linkLogin.textContent = 'Fazer login'
+        avisoLogin.append(linkLogin)
+
+        botaoFinalizar.insertAdjacentElement('afterend', avisoLogin)
+    }
 }

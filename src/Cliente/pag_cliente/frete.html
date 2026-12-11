@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../Css/carrinho.css">
+    <script src="../../Javascript/carrinho.js" defer></script>
+    <script src="../../Javascript/frete_cliente.js" defer></script>
+    <style>
+        .cartao-frete {
+            padding: 24px;
+            border: 1px solid rgba(70, 69, 84, 0.1);
+            border-radius: 8px;
+            background: var(--cor-fundo);
+        }
+
+        .cartao-frete h2 {
+            margin-bottom: 14px;
+            color: var(--cor-titulo);
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .formulario-cep {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .campo-cep {
+            display: grid;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .campo-cep input {
+            min-height: 42px;
+            padding: 8px 12px;
+            border: 1px solid #d5d1c9;
+            border-radius: 6px;
+            color: var(--cor-texto);
+            font: inherit;
+        }
+
+        .botao-calcular {
+            align-self: end;
+            min-height: 42px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--cor-fundo-icone);
+            color: var(--cor-destaque);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .botao-calcular:hover {
+            opacity: 0.9;
+        }
+
+        .opcoes-frete {
+            display: grid;
+            gap: 12px;
+        }
+
+        .opcao-frete {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 18px;
+            border: 1px solid rgba(70, 69, 84, 0.16);
+            border-radius: 8px;
+            background: var(--cor-fundo);
+            cursor: pointer;
+        }
+
+        .opcao-frete:has(input:checked) {
+            border-color: var(--cor-destaque);
+            background: var(--cor-fundo-icone);
+        }
+
+        .opcao-frete-esquerda {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .opcao-frete input {
+            margin-top: 4px;
+            accent-color: var(--cor-destaque);
+        }
+
+        .opcao-frete strong {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--cor-titulo);
+            font-size: 0.95rem;
+        }
+
+        .opcao-frete span {
+            font-size: 0.85rem;
+        }
+
+        .valor-frete {
+            color: var(--cor-titulo);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .valor-frete.gratis {
+            color: var(--cor-confirmacao);
+        }
+
+        .status-cep {
+            margin-top: 12px;
+            font-size: 0.84rem;
+            color: var(--cor-confirmacao);
+            font-weight: 700;
+        }
+
+        .aceite-frete {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 16px;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .aceite-frete input {
+            margin-top: 3px;
+            accent-color: var(--cor-destaque);
+        }
+
+        @media (max-width: 520px) {
+            .formulario-cep {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <title>Frete - Street Pulse</title>
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="../indexCliente.html" aria-label="Street Pulse, página inicial">
+            <span>Street<span class="marca-destaque">.</span>Pulse</span>
+            <small>Moda urbana e estilo streetwear</small>
+        </a>
+        <a class="voltar" id="link-voltar" href="carrinho.html">Voltar ao carrinho</a>
+    </header>
+
+    <main class="pagina-carrinho" id="pagina-frete">
+        <div class="cabecalho-pagina">
+            <span class="etiqueta">ENTREGA E PRAZO</span>
+            <h1>Calcular frete</h1>
+            <p>Informe seu CEP e escolha a modalidade de envio antes do pagamento.</p>
+        </div>
+
+        <div class="conteudo-carrinho">
+            <section class="cartao-frete" aria-label="Opções de frete">
+                <h2>Endereço de entrega</h2>
+
+                <form class="formulario-cep" id="form-cep">
+                    <div class="campo-cep">
+                        <label for="cep-entrega">CEP</label>
+                        <input
+                            type="text"
+                            id="cep-entrega"
+                            name="cep"
+                            inputmode="numeric"
+                            maxlength="9"
+                            placeholder="00000-000"
+                        >
+                    </div>
+                    <button type="submit" class="botao-calcular">Calcular</button>
+                </form>
+
+                <div class="opcoes-frete" role="radiogroup" aria-label="Modalidades de frete">
+                    <label class="opcao-frete">
+                        <div class="opcao-frete-esquerda">
+                            <input type="radio" name="frete" value="economico" checked>
+                            <div>
+                                <strong>Envio Econômico</strong>
+                                <span>Informe o CEP para calcular o prazo</span>
+                            </div>
+                        </div>
+                        <span class="valor-frete">A calcular</span>
+                    </label>
+
+                    <label class="opcao-frete">
+                        <div class="opcao-frete-esquerda">
+                            <input type="radio" name="frete" value="expresso">
+                            <div>
+                                <strong>Envio Expresso</strong>
+                                <span>Informe o CEP para calcular o prazo</span>
+                            </div>
+                        </div>
+                        <span class="valor-frete">A calcular</span>
+                    </label>
+
+                    <label class="opcao-frete">
+                        <div class="opcao-frete-esquerda">
+                            <input type="radio" name="frete" value="retirada">
+                            <div>
+                                <strong>Retirada na Loja</strong>
+                                <span>Retirada em Asa Sul - Brasília/DF</span>
+                            </div>
+                        </div>
+                        <span class="valor-frete gratis">Grátis</span>
+                    </label>
+                </div>
+
+                <p class="status-cep" id="status-cep" aria-live="polite"></p>
+
+                
+            </section>
+
+            <aside class="resumo-pedido" aria-label="Resumo com frete">
+                <h2>Resumo do pedido</h2>
+                <div class="linha-resumo">
+                    <span>Subtotal</span>
+                    <span id="subtotal-frete">R$ 0,00</span>
+                </div>
+                <div class="linha-resumo frete">
+                    <span>Frete</span>
+                    <span id="valor-frete-resumo">A calcular</span>
+                </div>
+                <div class="linha-total">
+                    <strong>Total</strong>
+                    <strong id="total-frete">R$ 0,00</strong>
+                </div>
+                <label class="aceite-frete">
+                    <input type="checkbox" id="aceitar-frete">
+                    <span>Confirmo e aceito o valor e o prazo estimado de entrega selecionados.</span>
+                </label>
+                <br>
+                <button type="button" id="btn-continuar-pagamento" class="botao-finalizar" disabled>
+                    Continuar para pagamento
+                </button>
+                <p class="aviso-pagamento" id="aviso-frete">
+                    Informe um CEP válido para calcular o frete (ou escolha retirada).
+                </p>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

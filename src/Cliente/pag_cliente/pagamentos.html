@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../Css/carrinho.css">
+    <link rel="stylesheet" href="../../Css/pagamentos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="../../Javascript/carrinho.js" defer></script>
+    <script src="../../Javascript/pagamentos.js" defer></script>
+    <title>Pagamento - Street Pulse</title>
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="../indexCliente.html" aria-label="Street Pulse, página inicial">
+            <span>Street<span class="marca-destaque">.</span>Pulse</span>
+            <small>Moda urbana e estilo streetwear</small>
+        </a>
+        <a class="voltar" id="link-voltar" href="../indexCliente.html">Voltar pra pagina inicial</a>
+    </header>
+
+    <main class="pagina-carrinho" id="pagina-pagamento">
+        <div class="cabecalho-pagina">
+            <span class="etiqueta">PAGAMENTO</span>
+            <h1>Escolha a forma de pagamento</h1>
+            <p>Selecione como deseja pagar seu pedido.</p>
+        </div>
+
+        <div class="conteudo-carrinho">
+            <section class="opcoes-pagamento" aria-label="Opções de pagamento">
+                <label class="opcao-pagamento">
+                    <input type="radio" name="forma-pagamento" value="Pix" checked>
+                    <span><strong>Pix</strong>Escaneie o QR Code ou copie o código Pix para pagar.</span>
+                </label>
+
+                <div class="painel-pix" id="painel-pix">
+                    <p style="margin-bottom:10px;font-size:0.9rem;">
+                        <strong>Valor do Pix:</strong> <span id="valor-pix">R$ 0,00</span>
+                    </p>
+                    <div class="box-qrcode">
+                        <div id="qrcode-pix"></div>
+                        <small>Aponte a câmera do celular ou app do banco para escanear o QR Code</small>
+                    </div>
+                    <div class="codigo-pix-texto" id="codigo-pix"></div>
+                    <button type="button" class="botao-copiar-pix" id="btn-copiar-pix">Copiar código Pix</button>
+                </div>
+
+                <label class="opcao-pagamento">
+                    <input type="radio" name="forma-pagamento" value="Cartão">
+                    <span><strong>Cartão de Crédito ou Débito</strong>Pague com seu cartão de crédito ou débito.</span>
+                </label>
+
+                <div class="dados-cartao" id="dados-cartao" hidden>
+                    <label class="campo-cartao">
+                        Tipo de cartão
+                        <select id="tipo-cartao" name="tipo-cartao">
+                            <option value="Crédito">Cartão de Crédito</option>
+                            <option value="Débito">Cartão de Débito</option>
+                        </select>
+                    </label>
+                    <label class="campo-cartao">
+                        Número do cartão
+                        <input type="text" name="numero-cartao" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+                    </label>
+                    <label class="campo-cartao">
+                        Nome impresso no cartão
+                        <input type="text" name="nome-cartao" autocomplete="cc-name" placeholder="Nome como aparece no cartão">
+                    </label>
+                    <label class="campo-cartao">
+                        Validade
+                        <input type="text" name="validade-cartao" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA">
+                    </label>
+                    <label class="campo-cartao">
+                        CVV
+                        <input type="password" name="cvv-cartao" inputmode="numeric" autocomplete="cc-csc" placeholder="000">
+                    </label>
+                </div>
+
+                <label class="opcao-pagamento">
+                    <input type="radio" name="forma-pagamento" value="Boleto">
+                    <span><strong>Boleto</strong>Gere um boleto para pagar pelo seu banco.</span>
+                </label>
+
+                <div class="painel-boleto" id="painel-boleto" hidden>
+                    <div class="campo-cartao">
+                        <span>Linha digitável do boleto</span>
+                        <div class="codigo-pix-texto" id="linha-boleto"></div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="resumo-pedido resumo-pagamento" aria-label="Resumo do pedido">
+                <h2>Resumo do pedido</h2>
+                <div class="linha-resumo">
+                    <span>Subtotal</span>
+                    <span id="subtotal-pagamento">R$ 0,00</span>
+                </div>
+                <div class="linha-resumo frete">
+                    <span>Frete</span>
+                    <span id="frete-pagamento">R$ 0,00</span>
+                </div>
+                <div class="linha-total">
+                    <strong>Total</strong>
+                    <strong id="total-pagamento">R$ 0,00</strong>
+                </div>
+                <button class="botao-confirmar-pagamento" id="btn-confirmar-pagamento" type="button">Finalizar compra</button>
+                <p class="status-pagamento" id="status-pagamento" aria-live="polite"></p>
+                <p class="aviso-pagamento">A forma de pagamento será confirmada após a seleção.</p>
+                
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

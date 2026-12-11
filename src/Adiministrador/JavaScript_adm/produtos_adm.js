@@ -259,5 +259,18 @@
         })
     }
 
+    window.addEventListener("storage", (evento) => {
+        if (evento.key === CHAVE_STORAGE) {
+            renderizarProdutos()
+        }
+    })
+
+    window.addEventListener("focus", renderizarProdutos)
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            renderizarProdutos()
+        }
+    })
+
     renderizarProdutos()
 })()

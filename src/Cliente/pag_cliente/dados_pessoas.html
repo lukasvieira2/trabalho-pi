@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil | Street Pulse</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../Css_cliente/perfil.css">
+    <script src="../../Javascript/carrinho.js" defer></script>
+    <script src="../../Javascript/perfil.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>Street <span class="destaque">Pulse</span></h1>
+            <p>Moda Urbana e Estilo Streetwear</p>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="../indexCliente.html">Início</a></li>
+                <li><a href="lancamentos.html">Lançamentos</a></li>
+                <li><a href="masculino.html">Masculino</a></li>
+                <li><a href="feminino.html">Feminino</a></li>
+                <li><a href="acessorio.html">Acessórios</a></li>
+                <li><a href="perfil.html" class="ativo">Perfil</a></li>
+            </ul>
+        </nav>
+
+        <div class="acoes-usuario">
+            <a href="carrinho.html"><i class="fa-solid fa-cart-flatbed-suitcase"></i> Carrinho (<span data-contagem-carrinho>0</span>)</a>
+            <button type="button" class="btn-sair" id="btnSair"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+        </div>
+    </header>
+
+    <main class="pagina-perfil">
+        <div class="cabecalho-perfil">
+            <span class="badge-destaque">Área do Cliente • Street Pulse</span>
+            <h2>Meu <span class="destaque">Perfil</span></h2>
+            <p>Gerencie seus dados pessoais, telefone e endereço de entrega.</p>
+        </div>
+
+        <div class="grid-perfil">
+            <!-- Coluna Lateral: Resumo -->
+            <aside class="card-resumo-perfil">
+                <div class="avatar-cliente" id="avatarInicial">SP</div>
+                <h3 id="resumoNome">Cliente Street Pulse</h3>
+                <p class="email-resumo" id="resumoEmail">cliente@streetpulse.com.br</p>
+
+                <div class="atalhos-perfil">
+                    <a href="carrinho.html">
+                        <span><i class="fa-solid fa-bag-shopping"></i> Meu Carrinho</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <a href="lancamentos.html">
+                        <span><i class="fa-solid fa-fire"></i> Ver Lançamentos</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <a href="pag_footer_cliente/trocas.html">
+                        <span><i class="fa-solid fa-rotate"></i> Trocas e Devoluções</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                     <a href="dados_pessoas.html">
+                        <span><i class="fa-solid fa-rotate"></i> Trocas e Devoluções</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Coluna Principal: Formulário -->
+            <section class="card-dados-perfil">
+                <h3>Dados da Conta</h3>
+                <p class="subtitulo-card">Atualize suas informações para agilizar suas próximas compras.</p>
+
+                <form class="form-perfil" id="formPerfil">
+                    <div class="linha-campos">
+                        <div class="campo-grupo">
+                            <label for="perfilNome">Nome completo</label>
+                            <input type="text" id="perfilNome" name="nome" placeholder="Seu nome completo" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="perfilEmail">E-mail da conta</label>
+                            <input type="email" id="perfilEmail" name="email" readonly>
+                        </div>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo-grupo">
+                            <label for="perfilTelefone">WhatsApp / Telefone</label>
+                            <input type="tel" id="perfilTelefone" name="telefone" placeholder="(61) 9 9999-9999">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="perfilCep">CEP</label>
+                            <input type="text" id="perfilCep" name="cep" placeholder="00000-000">
+                        </div>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="perfilEndereco">Endereço de entrega</label>
+                        <input type="text" id="perfilEndereco" name="endereco" placeholder="Rua, número, complemento, bairro e cidade">
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo-grupo">
+                            <label for="perfilNovaSenha">Nova senha (opcional)</label>
+                            <input type="password" id="perfilNovaSenha" name="nova_senha" placeholder="Deixe em branco para manter">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="perfilConfirmarSenha">Confirmar nova senha</label>
+                            <input type="password" id="perfilConfirmarSenha" name="confirmar_senha" placeholder="Repita a nova senha">
+                        </div>
+                    </div>
+
+                    <div class="acoes-form">
+                        <button type="submit" class="btn-principal">Salvar Alterações</button>
+                        <p class="mensagem-status" id="statusPerfil" role="status"></p>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <section class="footer-col">
+                <h3>Street <span class="destaque">Pulse</span></h3>
+                <p>Conectando cultura, música e estilo urbano desde 2026.</p>
+                <p>Nomes dos integrantes:</p>
+                <p>Lukas Vieira, Amanda , Rafael Menezes</p>
+            </section>
+
+            <nav class="footer-col">
+                <h4>Links Úteis</h4>
+                <ul>
+                    <li><a href="pag_footer_cliente/sobre.html">Sobre Nós</a></li>
+                    <li><a href="pag_footer_cliente/trocas.html">Política de Trocas e Devoluções</a></li>
+                    <li><a href="pag_footer_cliente/prazos.html">Prazos de Entrega</a></li>
+                    <li><a href="pag_footer_cliente/contato.html">Fale Conosco</a></li>
+                </ul>
+            </nav>
+
+            <section class="footer-col">
+                <h4>Atendimento</h4>
+                <p><i class="fa-regular fa-envelope"></i> atendimento@streetpulse.com.br</p>
+                <p><i class="fa-brands fa-whatsapp"></i> (61) 9 9284-6666</p>
+                <p><i class="fa-regular fa-clock"></i> Seg a Sex, das 9h às 18h</p>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Street Pulse. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
