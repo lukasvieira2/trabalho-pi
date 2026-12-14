@@ -486,3 +486,312 @@ tbody td {
         width: 100%;
     }
 }
+/* Estilos complementares para o formulário e botões de cupom */
+.form-cupom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    padding: 24px;
+    align-items: end;
+}
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.campo-grupo label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--cor-titulo-principal);
+}
+.campo-grupo input,
+.campo-grupo select {
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background-color: #FAF8F5;
+    font-size: 0.95rem;
+    color: var(--cor-titulo-principal);
+    outline: none;
+}
+.campo-grupo input:focus,
+.campo-grupo select:focus {
+    border-color: var(--cor-secundaria);
+    background-color: var(--cor-fundo);
+}
+.btn-salvar-cupom {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-fundo);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.2s ease;
+}
+.btn-salvar-cupom:hover {
+    opacity: 0.92;
+}
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-block;
+}
+.status-ativo {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+.status-inativo {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+.acoes-cupom {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.btn-acao {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-toggle {
+    background-color: var(--cor-fundo-icone);
+    color: var(--cor-secundaria);
+}
+.btn-editar {
+    background-color: var(--cor-fundo-responsivo);
+    color: var(--cor-icone-responsivo);
+}
+.btn-excluir {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+.form-drop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    padding: 22px 24px;
+    align-items: end;
+}
+.campo-drop {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.campo-drop label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cor-titulo-principal);
+    letter-spacing: 0.4px;
+}
+.campo-drop input,
+.campo-drop select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background-color: #FAF8F5;
+    font-size: 0.92rem;
+    color: var(--cor-titulo-principal);
+    outline: none;
+}
+.campo-drop input:focus,
+.campo-drop select:focus {
+    border-color: var(--cor-secundaria);
+    background-color: var(--cor-fundo);
+}
+.acoes-form-drop {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.btn-salvar-drop {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-fundo);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-cancelar-edicao {
+    padding: 11px 14px;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    border-radius: 10px;
+    background-color: #FAF8F5;
+    color: var(--cor-texto-principal);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+.badge-status-drop {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.status-ativo {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+.status-encerrando {
+    background-color: var(--cor-fundo-responsivo);
+    color: var(--cor-icone-responsivo);
+}
+.status-pausado {
+    background-color: #E5E7EB;
+    color: #374151;
+}
+.acoes-linha-drop {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.btn-drop-acao {
+    padding: 6px 11px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.btn-pausar-drop {
+    background-color: var(--cor-fundo-icone);
+    color: var(--cor-secundaria);
+}
+.btn-editar-drop {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+.btn-excluir-drop {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+.form-drop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    padding: 22px 24px;
+    align-items: end;
+}
+.campo-drop {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.campo-drop label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cor-titulo-principal);
+    letter-spacing: 0.4px;
+}
+.campo-drop input,
+.campo-drop select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background-color: #FAF8F5;
+    font-size: 0.92rem;
+    color: var(--cor-titulo-principal);
+    outline: none;
+}
+.campo-drop input:focus,
+.campo-drop select:focus {
+    border-color: var(--cor-secundaria);
+    background-color: var(--cor-fundo);
+}
+.acoes-form-drop {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.btn-salvar-drop {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-fundo);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-cancelar-edicao {
+    padding: 11px 14px;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    border-radius: 10px;
+    background-color: #FAF8F5;
+    color: var(--cor-texto-principal);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+.badge-status-drop {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.status-ativo {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+.status-encerrando {
+    background-color: var(--cor-fundo-responsivo);
+    color: var(--cor-icone-responsivo);
+}
+.status-pausado {
+    background-color: #E5E7EB;
+    color: #374151;
+}
+.acoes-linha-drop {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.btn-drop-acao {
+    padding: 6px 11px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.btn-pausar-drop {
+    background-color: var(--cor-fundo-icone);
+    color: var(--cor-secundaria);
+}
+.btn-editar-drop {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+.btn-excluir-drop {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../Css_adm/adm.css">
+    <script src="../JavaScript_adm/atualizar_cupom.js" defer></script>
+    <script src="../JavaScript_adm/permissoes_adm.js" defer></script>
+    <title>Street Pulse - Gerenciar Cupons</title>
+    <style>
+        
+    </style>
+</head>
+<body class="painel-adm-body">
+
+    <!-- Menu Lateral (Sidebar) -->
+    <aside class="sidebar-adm" aria-label="Menu lateral administrativo">
+        <div class="sidebar-logo">
+            <h1>Street <span class="destaque">Pulse</span></h1>
+            <p>ADMINISTRAÇÃO</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="../adm.html" class="nav-item">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Usuários</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="produtos.html" class="nav-item">
+                        <i class="fa-solid fa-shirt"></i>
+                        <span>Produtos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="drop_promocao.html" class="nav-item">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Drops &amp; Promoções</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="pedidos.html" class="nav-item">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Pedidos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="faturamento.html" class="nav-item">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Faturamento</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="atualizar_cupom.html" class="nav-item ativo">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>Atualizar Cupom</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <div class="adm-wrapper">
+        <header class="topbar-adm">
+            <div class="topbar-titulo">
+                <h2>Gerenciar Cupons de Desconto</h2>
+            </div>
+
+            <div class="topbar-usuario">
+                <span>Olá, <strong>Administrador</strong></span>
+                <div class="avatar-adm">AD</div>
+            </div>
+        </header>
+
+        <main class="adm-conteudo">
+            <!-- Formulário de Cadastro / Edição de Cupom -->
+            <section class="card-tabela">
+                <div class="tabela-header">
+                    <h3 id="titulo-form-cupom">Cadastrar ou Atualizar Cupom</h3>
+                    <span class="badge-paginacao">Sincronizado com o Carrinho</span>
+                </div>
+
+                <form id="form-cupom" class="form-cupom-grid">
+                    <input type="hidden" id="cupom-id">
+
+                    <div class="campo-grupo">
+                        <label for="codigo-cupom">CÓDIGO DO CUPOM</label>
+                        <input type="text" id="codigo-cupom" placeholder="Ex: STREET10" required style="text-transform: uppercase;">
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="tipo-desconto">TIPO DE DESCONTO</label>
+                        <select id="tipo-desconto">
+                            <option value="porcentagem">Porcentagem (%)</option>
+                            <option value="fixo">Valor Fixo (R$)</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="valor-desconto">VALOR DO DESCONTO</label>
+                        <input type="number" id="valor-desconto" step="0.01" min="1" placeholder="Ex: 10" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="status-cupom">STATUS INICIAL</label>
+                        <select id="status-cupom">
+                            <option value="true">Ativo (Visível no Carrinho)</option>
+                            <option value="false">Inativo (Oculto)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-salvar-cupom" id="btn-submit-cupom">
+                        <i class="fa-solid fa-floppy-disk"></i> Salvar Cupom
+                    </button>
+                </form>
+            </section>
+
+            <!-- Tabela de Cupons Cadastrados -->
+            <section class="card-tabela">
+                <div class="tabela-header">
+                    <h3>Cupons Cadastrados</h3>
+                    <span class="badge-paginacao" id="contador-cupons">0 cupons encontrados</span>
+                </div>
+
+                <div class="tabela-responsiva">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CÓDIGO</th>
+                                <th>DESCONTO</th>
+                                <th>STATUS</th>
+                                <th>AÇÕES</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-cupons-tbody">
+                            <!-- Preenchido via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

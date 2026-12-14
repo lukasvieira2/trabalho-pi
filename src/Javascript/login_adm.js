@@ -9,6 +9,13 @@
     const EMAIL_ADM = "lukascarneirotavares20@gmail.com"
     const SENHA_ADM = "lukasvieira12345"
 
+    const PERMISSOES_POR_CARGO = {
+        gerente: ["produtos", "drops", "cupons", "pedidos"],
+        estoque: ["cupons"],
+        atendimento: ["pedidos"],
+        total: ["usuarios", "produtos", "drops", "cupons", "pedidos", "faturamento", "equipe"]
+    }
+
     let mensagemErro = form.querySelector(".mensagem-erro-auth")
     if (!mensagemErro) {
         mensagemErro = document.createElement("p")
@@ -24,7 +31,7 @@
         if (blocoBotoes) {
             blocoBotoes.insertAdjacentElement("beforebegin", mensagemErro)
         } else {
-            form.append(mensagemErro);
+            form.append(mensagemErro)
         }
     }
 
@@ -36,6 +43,15 @@
     function limparErroAdm() {
         mensagemErro.textContent = ""
         mensagemErro.style.display = "none"
+    }
+
+    function lerAdminsCadastrados() {
+        try {
+            const lista = JSON.parse(localStorage.getItem("streetPulseAdministradores") || "[]")
+            return Array.isArray(lista) ? lista : []
+        } catch {
+            return []
+        }
     }
 
     form.addEventListener("submit", (evento) => {
@@ -52,10 +68,43 @@
         const senha = (dados.senha || "").trim()
 
         if (email === EMAIL_ADM && senha === SENHA_ADM) {
+            const sessaoMaster = {
+                nome: "Lukas Vieira",
+                email: EMAIL_ADM,
+                cargo: "total",
+                perfil: "Administrador Principal (Controle Total)",
+                permissoes: PERMISSOES_POR_CARGO.total
+            }
             sessionStorage.setItem("streetPulseAdmLogado", email)
+            sessionStorage.setItem("streetPulseAdminLogado", JSON.stringify(sessaoMaster))
             window.location.href = "../Adiministrador/adm.html"
-        } else {
-            mostrarErroAdm("E-mail ou senha de administrador incorretos.")
+            return
         }
+
+        const admins = lerAdminsCadastrados()
+        const admEncontrado = admins.find(
+            (adm) =>
+                (adm.email || "").trim().toLowerCase() === email &&
+                (adm.senha || "").trim() === senha
+        )
+
+        if (admEncontrado) {
+            const cargo = (admEncontrado.cargo || "gerente").toLowerCase()
+            const sessaoAdm = {
+                nome: admEncontrado.nome || "Administrador",
+                email: (admEncontrado.email || email).trim().toLowerCase(),
+                cargo,
+                perfil: admEncontrado.perfil || "Administrador",
+                permissoes: Array.isArray(admEncontrado.permissoes)
+                    ? admEncontrado.permissoes
+                    : (PERMISSOES_POR_CARGO[cargo] || PERMISSOES_POR_CARGO.gerente)
+            }
+            sessionStorage.setItem("streetPulseAdmLogado", sessaoAdm.email)
+            sessionStorage.setItem("streetPulseAdminLogado", JSON.stringify(sessaoAdm))
+            window.location.href = "../Adiministrador/adm.html"
+            return
+        }
+
+        mostrarErroAdm("E-mail ou senha de administrador incorretos.")
     }, true)
 })()

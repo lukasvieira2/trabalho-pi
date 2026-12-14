@@ -9,6 +9,13 @@
     const campoSenha = document.getElementById("adm-senha")
     const campoCargo = document.getElementById("adm-cargo")
 
+    const PERMISSOES_POR_CARGO = {
+        gerente: ["produtos", "drops", "cupons", "pedidos"],
+        estoque: ["cupons"],
+        atendimento: ["pedidos"],
+        total: ["usuarios", "produtos", "drops", "cupons", "pedidos", "faturamento", "equipe"]
+    }
+
     let mensagemFeedback = form.querySelector(".mensagem-feedback-adm")
     if (!mensagemFeedback) {
         mensagemFeedback = document.createElement("p")
@@ -50,11 +57,15 @@
     function formatarCargo(valor) {
         const mapa = {
             gerente: "Gerente da Loja",
-            estoque: "Controle de Drops e Estoque",
+            estoque: "Acionar cupom e ver produtos",
             atendimento: "Pedidos e Atendimento",
             total: "Controle Total"
         }
         return mapa[valor] || valor || "Administrador"
+    }
+
+    function obterPermissoes(cargo) {
+        return PERMISSOES_POR_CARGO[cargo] || PERMISSOES_POR_CARGO.gerente
     }
 
     form.addEventListener("submit", (evento) => {
@@ -66,6 +77,7 @@
         const senha = campoSenha ? campoSenha.value.trim() : ""
         const cargoValor = campoCargo ? campoCargo.value : "gerente"
         const cargoLabel = formatarCargo(cargoValor)
+        const permissoes = obterPermissoes(cargoValor)
 
         if (!nome || !email || senha.length < 8) {
             mostrarFeedback("Preencha nome, e-mail e uma senha com pelo menos 8 caracteres.", "erro")
@@ -83,11 +95,13 @@
         }
 
         admins.push({
+            id: `ADM-${Date.now()}`,
             nome,
             email,
             senha,
             cargo: cargoValor,
             perfil: `Administrador (${cargoLabel})`,
+            permissoes,
             dataCadastro: new Date().toLocaleDateString("pt-BR")
         })
 

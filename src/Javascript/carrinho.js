@@ -313,3 +313,71 @@ if (botaoFinalizar) {
         window.location.href = obterCaminhoFrete()
     })
 }
+
+let descontoAtual = 0;
+
+// 1. Mostra no carrinho apenas os cupons que o ADM ativou
+function carregarCuponsAtivosNoCarrinho() {
+    const listaContainer = document.getElementById('cupons-ativos-lista') 
+    if (!listaContainer) return;
+
+    const todosCupons = JSON.parse(localStorage.getItem('streetpulse_cupons')) || []
+    const cuponsAtivos = todosCupons.filter(c => c.ativo === true);
+
+    if (cuponsAtivos.length === 0) {
+        listaContainer.innerHTML = '<small>Nenhum cupom promocional ativo no momento.</small>'
+        return;
+    }
+
+    listaContainer.innerHTML = cuponsAtivos.map(c => {
+        const label = c.tipo === 'porcentagem' ? `${c.valor}% OFF` : `R$ ${c.valor.toFixed(2).replace('.', ',')} OFF`
+        return `
+            <button type="button" 
+                    onclick="selecionarCupomBadge('${c.codigo}')"
+                    style="padding: 5px 10px; border-radius: 16px; border: 1px dashed #4338CA; background: #DEE8FF; color: #4338CA; font-weight: 700; cursor: pointer;">
+                <i class="fa-solid fa-tag"></i> ${c.codigo} (${label})
+            </button>
+        `;
+    }).join('')
+}
+
+// Preenche o campo ao clicar na etiqueta do cupom
+window.selecionarCupomBadge = function(codigo) {
+    document.getElementById('input-cupom-cliente').value = codigo
+    document.getElementById('btn-aplicar-cupom').click()
+};
+
+// 2. Valida e calcula o desconto quando o cliente clica em "Aplicar"
+document.getElementById('btn-aplicar-cupom')?.addEventListener('click', () => {
+    const codigoDigitado = document.getElementById('input-cupom-cliente').value.trim().toUpperCase()
+    const msg = document.getElementById('msg-cupom-cliente')
+
+    const todosCupons = JSON.parse(localStorage.getItem('streetpulse_cupons')) || []
+    const cupomValido = todosCupons.find(c => c.codigo === codigoDigitado && c.ativo === true)
+
+    if (!cupomValido) {
+        descontoAtual = 0;
+        msg.style.color = '#B91C1C';
+        msg.textContent = 'Cupom inválido ou expirado.'
+        // Chame aqui a sua função que recalcula o total do carrinho
+        return
+    }
+
+    // Substitua 'subtotalCarrinho' pela variável que guarda o valor dos produtos no seu carrinho
+    const subtotal = typeof subtotalCarrinho !== 'undefined' ? subtotalCarrinho : 0;
+
+    if (cupomValido.tipo === 'porcentagem') {
+        descontoAtual = subtotal * (cupomValido.valor / 100)
+    } else {
+        descontoAtual = Math.min(cupomValido.valor, subtotal)
+    }
+
+    msg.style.color = '#006A61'
+    msg.textContent = `Cupom ${cupomValido.codigo} aplicado! Desconto de R$ ${descontoAtual.toFixed(2).replace('.', ',')}`;
+
+    // IMPORTANTE: Na sua função que soma (subtotal + frete), subtraia a variável 'descontoAtual'
+    // Exemplo: const totalFinal = subtotal + valorFrete - descontoAtual;
+});
+
+// Chama ao carregar a página do carrinho
+carregarCuponsAtivosNoCarrinho()

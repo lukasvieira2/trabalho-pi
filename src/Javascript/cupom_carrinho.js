@@ -1,269 +1,202 @@
-(() => {
-    const CHAVE_DROPS = "streetPulseDrops"
-    const CHAVE_CARRINHO = "streetPulseCarrinho"
-    const CHAVE_CUPOM_APLICADO = "streetPulseCupomAplicado"
+const CHAVE_CUPONS_ADM = 'streetpulse_cupons';
 
-    const subtotalEl = document.getElementById("subtotal")
-    const totalEl = document.getElementById("total")
-    const inputCupom = document.getElementById("input-cupom")
-    const btnAplicar = document.getElementById("btn-aplicar-cupom")
-    const listaCuponsEl = document.getElementById("lista-cupons-liberados")
-    const mensagemCupomEl = document.getElementById("mensagem-cupom")
-    const linhaDescontoEl = document.getElementById("linha-desconto-cupom")
-    const labelDescontoEl = document.getElementById("label-desconto-cupom")
-    const valorDescontoEl = document.getElementById("valor-desconto-cupom")
+function formatarMoedaBR(valor) {
+    return 'R$ ' + Number(valor || 0).toFixed(2).replace('.', ',');
+}
 
-    if (!subtotalEl || !totalEl || !listaCuponsEl) {
-        return
+function extrairNumeroMoeda(texto) {
+    if (!texto) return 0;
+    const limpo = texto.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.');
+    const numero = parseFloat(limpo);
+    return isNaN(numero) ? 0 : numero;
+}
+
+function obterSubtotalAtual() {
+    const elSubtotal = document.getElementById('subtotal');
+    return elSubtotal ? extrairNumeroMoeda(elSubtotal.textContent) : 0;
+}
+
+function obterFreteAtual() {
+    const elFrete = document.getElementById('valor-frete');
+    return elFrete ? extrairNumeroMoeda(elFrete.textContent) : 0;
+}
+
+function obterCuponsAtivos() {
+    try {
+        const salvos = JSON.parse(localStorage.getItem(CHAVE_CUPONS_ADM)) || [];
+        return salvos.filter(cupom => cupom && cupom.ativo === true);
+    } catch {
+        return [];
     }
+}
 
-    const formatador = new Intl.NumberFormat("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    })
+let cupomAplicadoAtual = null;
 
-    function lerJsonSeguro(chave, fallback) {
-        try {
-            const raw = localStorage.getItem(chave)
-            if (!raw) return fallback
-            const parsed = JSON.parse(raw)
-            return parsed ?? fallback
-        } catch {
-            return fallback
-        }
+function calcularDesconto(cupom, subtotal) {
+    if (!cupom || subtotal <= 0) return 0;
+    const valor = Number(cupom.valor) || 0;
+    if (cupom.tipo === 'porcentagem') {
+        return Math.min(subtotal, subtotal * (valor / 100));
     }
+    return Math.min(subtotal, valor);
+}
 
-    function obterSubtotalAtual() {
-        const carrinho = lerJsonSeguro(CHAVE_CARRINHO, [])
-        if (!Array.isArray(carrinho)) return 0
-        return carrinho.reduce(
-            (soma, item) => soma + Number(item?.preco || 0) * Number(item?.quantidade || 1),
-            0
-        )
-    }
+function atualizarTotaisComCupom() {
+    const subtotal = obterSubtotalAtual();
+    const frete = obterFreteAtual();
+    const linhaDesconto = document.getElementById('linha-desconto-cupom');
+    const labelDesconto = document.getElementById('label-desconto-cupom');
+    const valorDescontoEl = document.getElementById('valor-desconto-cupom');
+    const totalEl = document.getElementById('total');
+    const msgEl = document.getElementById('mensagem-cupom');
 
-    function extrairCodigoCupom(campanha) {
-        const nome = String(campanha?.nome || "").trim()
-        const antesTraco = nome.split(/[—–-]/)[0]?.trim() || ""
-        const matchAntesTraco = antesTraco.match(/^[A-Z0-9_]{3,20}$/i)
-        if (matchAntesTraco) {
-            return matchAntesTraco[0].toUpperCase()
-        }
-
-        const palavrasIgnoradas = new Set([
-            "NOVA", "COLECAO", "COLEÇÃO", "STREETWEAR", "DROP", "DROPS",
-            "PROMOCAO", "PROMOÇÃO", "CUPOM", "OFF", "PARA", "PRIMEIRA", "COMPRA"
-        ])
-        const tokens = nome.toUpperCase().match(/\b[A-Z0-9_]{3,20}\b/g) || []
-        const tokenValido = tokens.find((t) => !palavrasIgnoradas.has(t))
-        if (tokenValido) return tokenValido
-
-        return String(campanha?.codigo || "CUPOM").trim().toUpperCase()
-    }
-
-    function interpretarDesconto(textoDesconto, subtotal) {
-        const raw = String(textoDesconto || "").trim()
-        if (!raw || subtotal <= 0) return 0
-
-        const matchPercentual = raw.match(/(\d+(?:[.,]\d+)?)\s*%/)
-        if (matchPercentual) {
-            const pct = parseFloat(matchPercentual[1].replace(",", "."))
-            if (Number.isFinite(pct) && pct > 0) {
-                return Math.min(subtotal, Number(((subtotal * pct) / 100).toFixed(2)))
+    const ativos = obterCuponsAtivos();
+    if (cupomAplicadoAtual) {
+        const atualizado = ativos.find(c => c.codigo === cupomAplicadoAtual.codigo);
+        if (!atualizado) {
+            cupomAplicadoAtual = null;
+            if (msgEl) {
+                msgEl.style.color = '#B91C1C';
+                msgEl.textContent = 'Este cupom foi desativado pelo administrador.';
             }
+        } else {
+            cupomAplicadoAtual = atualizado;
         }
+    }
 
-        const matchMoeda = raw.match(/R\$\s*(\d+(?:[.,]\d+)?)/i)
-        if (matchMoeda) {
-            const valorFixo = parseFloat(matchMoeda[1].replace(",", "."))
-            if (Number.isFinite(valorFixo) && valorFixo > 0) {
-                return Math.min(subtotal, Number(valorFixo.toFixed(2)))
+    const desconto = calcularDesconto(cupomAplicadoAtual, subtotal);
+    const totalFinal = Math.max(0, subtotal + frete - desconto);
+
+    if (linhaDesconto && labelDesconto && valorDescontoEl) {
+        if (cupomAplicadoAtual && desconto > 0) {
+            linhaDesconto.style.display = 'flex';
+            labelDesconto.textContent = `Desconto (${cupomAplicadoAtual.codigo})`;
+            valorDescontoEl.textContent = `- ${formatarMoedaBR(desconto)}`;
+        } else {
+            linhaDesconto.style.display = 'none';
+            valorDescontoEl.textContent = '- R$ 0,00';
+        }
+    }
+
+    if (totalEl) {
+        totalEl.textContent = formatarMoedaBR(totalFinal);
+    }
+
+    sessionStorage.setItem('streetpulse_cupom_aplicado', JSON.stringify({
+        cupom: cupomAplicadoAtual,
+        desconto,
+        totalFinal
+    }));
+}
+
+function renderizarCuponsLiberados() {
+    const container = document.getElementById('lista-cupons-liberados');
+    const inputCupom = document.getElementById('input-cupom');
+    if (!container) return;
+
+    const ativos = obterCuponsAtivos();
+    if (ativos.length === 0) {
+        container.innerHTML = '<span style="font-size:0.78rem;color:#666;">Nenhum cupom ativo no momento.</span>';
+        return;
+    }
+
+    container.innerHTML = '';
+    ativos.forEach(cupom => {
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        const tagDesconto = cupom.tipo === 'porcentagem'
+            ? `${cupom.valor}%`
+            : formatarMoedaBR(cupom.valor);
+
+        botao.textContent = `${cupom.codigo} (${tagDesconto})`;
+        botao.style.cssText = 'padding:4px 8px;border-radius:999px;border:1px solid #4338CA;background:#EEF2FF;color:#4338CA;font-size:0.75rem;font-weight:700;cursor:pointer;';
+
+        botao.addEventListener('click', () => {
+            if (inputCupom) inputCupom.value = cupom.codigo;
+            aplicarCupomPorCodigo(cupom.codigo);
+        });
+
+        container.appendChild(botao);
+    });
+}
+
+function aplicarCupomPorCodigo(codigoBruto) {
+    const codigo = (codigoBruto || '').trim().toUpperCase();
+    const msgEl = document.getElementById('mensagem-cupom');
+
+    if (!codigo) {
+        cupomAplicadoAtual = null;
+        if (msgEl) {
+            msgEl.style.color = '#B91C1C';
+            msgEl.textContent = 'Digite o código de um cupom.';
+        }
+        atualizarTotaisComCupom();
+        return;
+    }
+
+    const ativos = obterCuponsAtivos();
+    const encontrado = ativos.find(c => c.codigo.toUpperCase() === codigo);
+
+    if (!encontrado) {
+        cupomAplicadoAtual = null;
+        if (msgEl) {
+            msgEl.style.color = '#B91C1C';
+            msgEl.textContent = 'Cupom inválido ou desativado.';
+        }
+        atualizarTotaisComCupom();
+        return;
+    }
+
+    cupomAplicadoAtual = encontrado;
+    if (msgEl) {
+        msgEl.style.color = '#006A61';
+        msgEl.textContent = `Cupom ${encontrado.codigo} aplicado!`;
+    }
+    atualizarTotaisComCupom();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const btnAplicar = document.getElementById('btn-aplicar-cupom');
+    const inputCupom = document.getElementById('input-cupom');
+    const btnFinalizar = document.getElementById('botao-finalizar');
+
+    renderizarCuponsLiberados();
+    atualizarTotaisComCupom();
+
+    if (btnAplicar && inputCupom) {
+        btnAplicar.addEventListener('click', () => {
+            aplicarCupomPorCodigo(inputCupom.value);
+        });
+
+        inputCupom.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                aplicarCupomPorCodigo(inputCupom.value);
             }
-        }
-
-        const matchNumero = raw.match(/^(\d+(?:[.,]\d+)?)$/)
-        if (matchNumero) {
-            const num = parseFloat(matchNumero[1].replace(",", "."))
-            if (Number.isFinite(num) && num > 0) {
-                return num <= 100
-                    ? Math.min(subtotal, Number(((subtotal * num) / 100).toFixed(2)))
-                    : Math.min(subtotal, Number(num.toFixed(2)))
-            }
-        }
-
-        return 0
+        });
     }
 
-    function obterCuponsLiberados() {
-        const campanhas = lerJsonSeguro(CHAVE_DROPS, [])
-        if (!Array.isArray(campanhas)) return []
-
-        return campanhas
-            .filter((c) => c && c.tipo === "cupom" && (c.status || "Ativo") === "Ativo")
-            .map((c) => ({
-                codigo: extrairCodigoCupom(c),
-                nome: c.nome || "Cupom promocional",
-                descontoTexto: c.desconto || "10% OFF"
-            }))
-    }
-
-    function definirMensagem(texto, cor = "#464554") {
-        if (!mensagemCupomEl) return
-        mensagemCupomEl.style.color = cor
-        mensagemCupomEl.textContent = texto
-    }
-
-    let cupomSelecionado = lerJsonSeguro(CHAVE_CUPOM_APLICADO, null)
-
-    function atualizarResumoComCupom() {
-        const subtotal = obterSubtotalAtual()
-        const cuponsAtivos = obterCuponsLiberados()
-
-        subtotalEl.textContent = formatador.format(subtotal)
-
-        if (cupomSelecionado) {
-            const valido = cuponsAtivos.find(
-                (c) => c.codigo.toUpperCase() === String(cupomSelecionado.codigo || "").toUpperCase()
-            )
-
-            if (!valido) {
-                cupomSelecionado = null
-                localStorage.removeItem(CHAVE_CUPOM_APLICADO)
-            } else {
-                const desconto = interpretarDesconto(valido.descontoTexto, subtotal)
-                const totalComDesconto = Math.max(0, subtotal - desconto)
-
-                if (linhaDescontoEl) linhaDescontoEl.style.display = "flex"
-                if (labelDescontoEl) {
-                    labelDescontoEl.textContent = `Cupom (${valido.codigo} - ${valido.descontoTexto})`
-                }
-                if (valorDescontoEl) {
-                    valorDescontoEl.textContent = `- ${formatador.format(desconto)}`
-                }
-                totalEl.textContent = formatador.format(totalComDesconto)
-
-                localStorage.setItem(
-                    CHAVE_CUPOM_APLICADO,
-                    JSON.stringify({
-                        codigo: valido.codigo,
-                        nome: valido.nome,
-                        descontoTexto: valido.descontoTexto,
-                        valorDesconto: desconto,
-                        totalComDesconto
-                    })
-                )
-                return
-            }
-        }
-
-        if (linhaDescontoEl) linhaDescontoEl.style.display = "none"
-        totalEl.textContent = formatador.format(subtotal)
-    }
-
-    function aplicarCupomPorCodigo(codigoDigitado) {
-        const limpo = String(codigoDigitado || "").trim().toUpperCase()
-        if (!limpo) {
-            cupomSelecionado = null
-            localStorage.removeItem(CHAVE_CUPOM_APLICADO)
-            definirMensagem("Cupom removido.", "#464554")
-            atualizarResumoComCupom()
-            renderizarCuponsDisponiveis()
-            return
-        }
-
-        const cuponsAtivos = obterCuponsLiberados()
-        const encontrado = cuponsAtivos.find(
-            (c) => c.codigo.toUpperCase() === limpo || String(c.nome || "").toUpperCase().includes(limpo)
-        )
-
-        if (!encontrado) {
-            cupomSelecionado = null
-            localStorage.removeItem(CHAVE_CUPOM_APLICADO)
-            definirMensagem("Cupom inválido ou inativo em Drops & Promoções.", "#b91c1c")
-            atualizarResumoComCupom()
-            renderizarCuponsDisponiveis()
-            return
-        }
-
-        cupomSelecionado = encontrado
-        if (inputCupom) inputCupom.value = encontrado.codigo
-        definirMensagem(`Cupom ${encontrado.codigo} (${encontrado.descontoTexto}) aplicado!`, "#006A61")
-        atualizarResumoComCupom()
-        renderizarCuponsDisponiveis()
-    }
-
-    function renderizarCuponsDisponiveis() {
-        const cupons = obterCuponsLiberados()
-
-        if (!cupons.length) {
-            listaCuponsEl.innerHTML = `<span style="font-size:0.78rem;color:#7A798A;">Nenhum cupom ativo no momento.</span>`
-            return
-        }
-
-        listaCuponsEl.innerHTML = cupons
-            .map((c) => {
-                const ativo = cupomSelecionado && cupomSelecionado.codigo === c.codigo
-                return `
-                    <button
-                        type="button"
-                        data-cupom-codigo="${c.codigo}"
-                        title="${c.nome}"
-                        style="
-                            padding:4px 9px;
-                            border-radius:999px;
-                            border:1px solid ${ativo ? "#006A61" : "rgba(67,56,202,0.25)"};
-                            background:${ativo ? "#d1fae5" : "#DEE8FF"};
-                            color:${ativo ? "#006A61" : "#4338CA"};
-                            font-size:0.75rem;
-                            font-weight:700;
-                            cursor:pointer;
-                        "
-                    >
-                        ${c.codigo} (${c.descontoTexto})
-                    </button>
-                `
-            })
-            .join("")
-    }
-
-    btnAplicar?.addEventListener("click", () => {
-        aplicarCupomPorCodigo(inputCupom ? inputCupom.value : "")
-    })
-
-    inputCupom?.addEventListener("keydown", (evento) => {
-        if (evento.key === "Enter") {
-            evento.preventDefault()
-            aplicarCupomPorCodigo(inputCupom.value)
-        }
-    })
-
-    listaCuponsEl.addEventListener("click", (evento) => {
-        const btn = evento.target.closest("[data-cupom-codigo]")
-        if (!btn) return
-        const codigo = btn.getAttribute("data-cupom-codigo")
-        if (inputCupom) inputCupom.value = codigo
-        aplicarCupomPorCodigo(codigo)
-    })
-
-    const listaProdutosEl = document.getElementById("lista-produtos")
-    if (listaProdutosEl) {
+    const elSubtotal = document.getElementById('subtotal');
+    if (elSubtotal) {
         const observer = new MutationObserver(() => {
-            atualizarResumoComCupom()
-        })
-        observer.observe(listaProdutosEl, { childList: true, subtree: true })
+            atualizarTotaisComCupom();
+        });
+        observer.observe(elSubtotal, { childList: true, characterData: true, subtree: true });
     }
 
-    window.addEventListener("storage", (evento) => {
-        if (evento.key === CHAVE_DROPS || evento.key === CHAVE_CARRINHO) {
-            renderizarCuponsDisponiveis()
-            atualizarResumoComCupom()
+    window.addEventListener('storage', (e) => {
+        if (e.key === CHAVE_CUPONS_ADM) {
+            renderizarCuponsLiberados();
+            atualizarTotaisComCupom();
         }
-    })
+    });
 
-    if (cupomSelecionado && inputCupom) {
-        inputCupom.value = cupomSelecionado.codigo || ""
+    if (btnFinalizar) {
+        btnFinalizar.addEventListener('click', () => {
+            const destino = btnFinalizar.getAttribute('data-destino');
+            if (destino && !btnFinalizar.disabled) {
+                window.location.href = destino;
+            }
+        });
     }
-
-    renderizarCuponsDisponiveis()
-    atualizarResumoComCupom()
-})()
+});

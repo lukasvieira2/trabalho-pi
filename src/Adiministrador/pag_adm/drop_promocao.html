@@ -9,7 +9,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="../Css_adm/adm.css">
     <script src="../JavaScript_adm/drops.js" defer></script>
+    <script src="../JavaScript_adm/permissoes_adm.js" defer></script>
     <title>Drops &amp; Promoções | Street Pulse</title>
+   
 </head>
 <body class="painel-adm-body">
 
@@ -52,10 +54,14 @@
                         <span>Faturamento</span>
                     </a>
                 </li>
+                <li>
+                    <a href="atualizar_cupom.html" class="nav-item">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>Atualizar Cupom</span>
+                    </a>
+                </li>
             </ul>
         </nav>
-
-        
     </aside>
 
     <!-- Conteúdo Principal -->
@@ -78,7 +84,7 @@
             <section class="grid-kpis" aria-label="Indicadores de drops e promoções">
                 <article class="card-kpi kpi-roxo">
                     <span class="kpi-label">DROPS ATIVOS</span>
-                    <strong class="kpi-valor">0</strong>
+                    <strong class="kpi-valor" id="kpi-drops-ativos">0</strong>
                     <span class="kpi-sub">
                         <i class="fa-solid fa-fire"></i> Lançamentos no ar
                     </span>
@@ -86,7 +92,7 @@
 
                 <article class="card-kpi kpi-verde">
                     <span class="kpi-label">PROMOÇÕES VIGENTES</span>
-                    <strong class="kpi-valor">0</strong>
+                    <strong class="kpi-valor" id="kpi-promocoes-vigentes">0</strong>
                     <span class="kpi-sub">
                         <i class="fa-solid fa-percent"></i> Descontos aplicados
                     </span>
@@ -94,7 +100,7 @@
 
                 <article class="card-kpi kpi-laranja">
                     <span class="kpi-label">ENCERRANDO EM BREVE</span>
-                    <strong class="kpi-valor">0</strong>
+                    <strong class="kpi-valor" id="kpi-encerrando-breve">0</strong>
                     <span class="kpi-sub">
                         <i class="fa-solid fa-clock"></i> Últimas horas
                     </span>
@@ -102,11 +108,75 @@
 
                 <article class="card-kpi kpi-azul">
                     <span class="kpi-label">CUPONS ATIVOS</span>
-                    <strong class="kpi-valor">0</strong>
+                    <strong class="kpi-valor" id="kpi-cupons-ativos">0</strong>
                     <span class="kpi-sub">
                         <i class="fa-solid fa-ticket"></i> Disponíveis na loja
                     </span>
                 </article>
+            </section>
+
+            <!-- Formulário de Cadastro / Edição -->
+            <section class="card-tabela" aria-label="Cadastrar ou editar drop ou promoção">
+                <div class="tabela-header">
+                    <h3 id="titulo-form-drop">Nova Campanha, Drop ou Promoção</h3>
+                    <span class="badge-paginacao" id="modo-form-badge">Modo: Cadastro</span>
+                </div>
+
+                <form id="form-drop" class="form-drop-grid">
+                    <input type="hidden" id="drop-id-original">
+
+                    <div class="campo-drop">
+                        <label for="codigo-drop">ID</label>
+                        <input type="text" id="codigo-drop" placeholder="Ex: DROP-03" required style="text-transform: uppercase;">
+                    </div>
+
+                    <div class="campo-drop">
+                        <label for="nome-drop">NOME DO DROP / CAMPANHA</label>
+                        <input type="text" id="nome-drop" placeholder="Ex: Coleção Noturna" required>
+                    </div>
+
+                    <div class="campo-drop">
+                        <label for="tipo-drop">TIPO</label>
+                        <select id="tipo-drop">
+                            <option value="drop">Drop Exclusivo</option>
+                            <option value="promocao">Promoção</option>
+                            <option value="cupom">Cupom de Desconto</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-drop">
+                        <label for="desconto-drop">DESCONTO</label>
+                        <input type="text" id="desconto-drop" placeholder="Ex: 15% OFF ou Exclusivo" required>
+                    </div>
+
+                    <div class="campo-drop">
+                        <label for="data-inicio-drop">Início</label>
+                        <input type="date" id="data-inicio-drop" required>
+                    </div>
+
+                    <div class="campo-drop">
+                        <label for="data-fim-drop">Fim</label>
+                        <input type="date" id="data-fim-drop" required>
+                    </div>
+
+                    <div class="campo-drop">
+                        <label for="status-drop">STATUS</label>
+                        <select id="status-drop">
+                            <option value="Ativo">Ativo</option>
+                            <option value="Encerrando em breve">Encerrando em breve</option>
+                            <option value="Pausado">Pausado</option>
+                        </select>
+                    </div>
+
+                    <div class="acoes-form-drop">
+                        <button type="submit" class="btn-salvar-drop" id="btn-submit-drop">
+                            <i class="fa-solid fa-floppy-disk"></i> Salvar
+                        </button>
+                        <button type="button" class="btn-cancelar-edicao" id="btn-cancelar-drop" style="display:none;">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
             </section>
 
             <!-- Barra de Filtro e Busca -->
@@ -131,7 +201,7 @@
             <section class="card-tabela" id="drops" aria-label="Lista de drops e promoções">
                 <div class="tabela-header">
                     <h3>Campanhas, Drops &amp; Promoções</h3>
-                    <span class="badge-paginacao">0 registros encontrados</span>
+                    <span class="badge-paginacao" id="badge-total-drops">0 registros encontrados</span>
                 </div>
 
                 <div class="tabela-responsiva">
@@ -147,7 +217,7 @@
                                 <th>AÇÕES</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="tbody-drops">
                             <tr class="linha-vazia">
                                 <td colspan="7">
                                     <div class="estado-vazio">

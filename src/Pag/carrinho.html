@@ -1,54 +1,103 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="../Css/carrinho.css">
-	<script src="../Javascript/carrinho.js" defer></script>
-	<title>Carrinho - Street Pulse</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../../Css/carrinho.css">
+    <link rel="stylesheet" href="../../Css/style.Css">
+    <script src="../../Javascript/carrinho.js" defer></script>
+    <script src="../../Javascript/cupom_carrinho.js" defer></script>
+    <title>Carrinho - Street Pulse</title>
 </head>
 <body>
-	<header class="topo">
-		<a class="marca" href="../../../index.html" aria-label="Street Pulse, página inicial">
-			<span>Street<span class="marca-destaque">.</span>Pulse</span>
-			<small>Moda urbana e estilo streetwear</small>
-		</a>
-		
-	</header>
+    <header>
+        <a class="marca" href="../indexCliente.html" aria-label="Street Pulse, página inicial">
+            <span>Street<span class="marca-destaque">.</span>Pulse</span>
+            <small>Moda urbana e estilo streetwear</small>
+        </a>
 
-	<main class="pagina-carrinho">
-		<div class="cabecalho-pagina">
-			<span class="etiqueta">SUA SACOLA</span>
-			<h1>Meu carrinho</h1>
-			<p>Confira seus produtos antes de finalizar.</p>
-		</div>
+        <nav>
+            <ul>
+                <li><a href="../indexCliente.html">Início</a></li>
+                <li><a href="lancamentos.html">Lançamentos</a></li>
+                <li><a href="Masculino.html">Masculino</a></li>
+                <li><a href="feminino.html">Feminino</a></li>
+                <li><a href="acessorio.html">Acessórios</a></li>
+            </ul>
+        </nav>
 
-		<div class="conteudo-carrinho">
-			<section class="lista-produtos" id="lista-produtos" aria-label="Produtos no carrinho"></section>
+        <div class="acoes-usuario">
+            <a href="perfil.html" id="login"><i class="fa-solid fa-circle-user"></i> Perfil</a>
+        </div>
+    </header>
 
-			<aside class="resumo-pedido" aria-label="Resumo do pedido">
-				<h2>Resumo do pedido</h2>
-				<div class="linha-resumo">
-					<span>Subtotal</span>
-					<span id="subtotal">R$ 0,00</span>
-				</div>
-				<div class="linha-resumo frete">
-					<span>Frete</span>
-					<span>A calcular</span>
-				</div>
-				<div class="linha-total">
-					<strong>Total</strong>
-					<strong id="total">R$ 0,00</strong>
-				</div>
-				<div>
-					<a class="voltar" href="../../index.html">Continuar comprando</a>
-				</div>
-				<br>
-				<button class="botao-finalizar" type="button" disabled>Finalizar compra</button>
-				<p class="aviso-pagamento">O frete será calculado na próxima etapa.</p>
-			</aside>
-		</div>
-	</main>
+    <main class="pagina-carrinho" id="pagina-carrinho">
+        <div class="cabecalho-pagina">
+            <span class="etiqueta">SUA SACOLA</span>
+            <h1>Meu carrinho</h1>
+            <p>Confira seus produtos antes de finalizar.</p>
+        </div>
+
+        <div class="conteudo-carrinho">
+            <section class="lista-produtos" id="lista-produtos" aria-label="Produtos no carrinho"></section>
+
+            <aside class="resumo-pedido" aria-label="Resumo do pedido" style="min-width:0;">
+                <h2>Resumo do pedido</h2>
+
+                <div class="linha-resumo">
+                    <span>Subtotal</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+
+                <div class="linha-resumo frete">
+                    <span>Frete</span>
+                    <span id="valor-frete">A calcular</span>
+                </div>
+
+                <div id="box-cupom-carrinho" style="margin:12px 0;padding:10px;border-radius:10px;background:#FAF8F5;border:1px solid rgba(0,0,0,0.08);min-width:0;">
+                    <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+                        <input
+                            type="text"
+                            id="input-cupom"
+                            placeholder="Digite ou clique no cupom"
+                            style="flex:1 1 120px;min-width:0;padding:7px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.16);background:#fff;font-size:0.85rem;text-transform:uppercase;"
+                        >
+                        <button
+                            type="button"
+                            id="btn-aplicar-cupom"
+                            style="padding:7px 11px;border-radius:8px;border:none;background:#4338CA;color:#fff;font-weight:700;font-size:0.85rem;cursor:pointer;white-space:nowrap;"
+                        >
+                            Aplicar
+                        </button>
+                    </div>
+
+                    <div id="lista-cupons-liberados" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+                    <p id="mensagem-cupom" style="margin-top:6px;font-size:0.8rem;font-weight:600;"></p>
+                </div>
+
+                <div class="linha-resumo" id="linha-desconto-cupom" style="display:none;color:#006A61;font-weight:700;">
+                    <span id="label-desconto-cupom">Desconto</span>
+                    <span id="valor-desconto-cupom">- R$ 0,00</span>
+                </div>
+
+                <div class="linha-total">
+                    <strong>Total</strong>
+                    <strong id="total">R$ 0,00</strong>
+                </div>
+
+                <div>
+                    <a class="voltar" id="link-voltar" href="../indexCliente.html">Continuar comprando</a>
+                </div>
+                <br>
+
+                <button class="botao-finalizar" id="botao-finalizar" data-destino="pagamentos.html" type="button" disabled>
+                    Finalizar compra
+                </button>
+                <p class="aviso-pagamento">O frete será calculado na próxima etapa.</p>
+            </aside>
+        </div>
+    </main>
 </body>
 </html>

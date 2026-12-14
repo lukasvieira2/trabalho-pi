@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha | Street Pulse</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="Css_cliente/login.css">
+    <script src="../Javascript/esqueci_senha.js" defer></script>
+</head>
+<body class="pagina-auth">
+
+    <header>
+        <div class="logo-area">
+            <h1>Street <span class="destaque">Pulse</span></h1>
+            <p>Moda Urbana e Estilo Streetwear</p>
+        </div>
+
+        <div class="acoes-usuario">
+            <a href="../../index.html"><i class="fa-solid fa-bag-shopping"></i> Bag</a>
+        </div>
+    </header>
+
+    <main class="auth-hero">
+        <section class="auth-split-box" aria-label="Recuperação de senha">
+            <aside class="auth-side-panel">
+                <h2>LEMBRAR A SENHA?</h2>
+                <p>Volte para a tela de login para acessar sua conta ou crie um novo cadastro na Street Pulse.</p>
+                <a href="login_cliente.html" class="btn-outline-destaque">VOLTAR AO LOGIN</a>
+            </aside>
+
+            <div class="auth-form-panel">
+                <div class="auth-titulo-bloco">
+                    <h2>RECUPERAR SENHA</h2>
+                    <span>REDEFINIR ACESSO DA CONTA</span>
+                </div>
+
+                <form id="formRecuperarSenha" class="form-auth">
+                    <input type="email" id="emailRecuperacao" name="email" placeholder="E-mail cadastrado" required>
+
+                    <div class="campo-senha-wrapper">
+                        <input type="password" id="novaSenha" name="novaSenha" placeholder="Nova senha (mín. 6 caracteres)" minlength="6" required>
+                        <button type="button" class="btn-toggle-senha" data-alvo="novaSenha" aria-label="Mostrar ou ocultar nova senha">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+
+                    <div class="campo-senha-wrapper">
+                        <input type="password" id="confirmarNovaSenha" name="confirmarNovaSenha" placeholder="Confirmar nova senha" minlength="6" required>
+                        <button type="button" class="btn-toggle-senha" data-alvo="confirmarNovaSenha" aria-label="Mostrar ou ocultar confirmação de senha">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+
+                    <p id="mensagemRecuperacao" aria-live="polite" style="font-size: 0.88rem; min-height: 20px;"></p>
+
+                    <div class="botoes-auth">
+                        <button type="submit" class="btn-primario-auth">ALTERAR SENHA</button>
+                        <a href="login_cliente.html" class="btn-cancelar-auth">CANCELAR</a>
+                    </div>
+
+                    <div class="links-auxiliares">
+                        <a href="login_cliente.html">Já tenho conta</a>
+                        <a href="cadastro_cliente.html">Criar nova conta</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="login-footer">
+        <div class="footer-login-conteudo">
+            <p>&copy; 2026 Street Pulse. Todos os direitos reservados.</p>
+            <p>Atendimento Street Pulse | Seg a Sex, das 9h às 18h</p>
+        </div>
+    </footer>
+
+</body>
+</html>
