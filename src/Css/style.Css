@@ -29,6 +29,7 @@ html {
 body {
     background-color: var(--cor-principal);
     color: var(--cor-texto-principal);
+    width: 100%;
     max-width: 100%;
     overflow-x: hidden;
 }
@@ -58,6 +59,11 @@ header {
     width: 100%;
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo-area {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .logo-area h1 {
@@ -98,6 +104,7 @@ header ul li a:hover {
     display: flex;
     align-items: center;
     gap: 25px;
+    flex-shrink: 0;
 }
 
 .acoes-usuario a {
@@ -106,6 +113,7 @@ header ul li a:hover {
     gap: 8px;
     font-weight: 600;
     font-size: 1rem;
+    white-space: nowrap;
 }
 
 .acoes-usuario a i {
@@ -171,6 +179,7 @@ main {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     min-height: 46px;
     transition: transform 0.2s, opacity 0.2s;
 }
@@ -245,10 +254,6 @@ main {
     transform: translateY(-5px);
 }
 
-.card {
-    margin-bottom: 24px;
-}
-
 .img-container {
     position: relative;
     height: 280px;
@@ -260,13 +265,6 @@ main {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-#tamanho {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
 }
 
 .tag-produto {
@@ -441,7 +439,7 @@ main {
     transform: scale(1.2);
 }
 
-/* Newsletter */
+/* Atendimento WhatsApp / Newsletter */
 .newsletter-card {
     background-color: var(--cor-fundo);
     border-radius: 20px;
@@ -481,24 +479,28 @@ main {
 
 .form-news {
     display: flex;
+    flex-direction: column;
     gap: 12px;
     width: 100%;
     max-width: 500px;
 }
 
-.form-news input {
-    flex: 1;
+.form-news input,
+.form-news textarea {
+    width: 100%;
     min-width: 0;
-    min-height: 46px;
     padding: 12px 16px;
     border: 2px solid var(--cor-header);
     border-radius: 10px;
     font-size: 1rem;
     outline: none;
     background-color: var(--cor-principal);
+    color: var(--cor-texto-principal);
+    resize: vertical;
 }
 
-.form-news input:focus {
+.form-news input:focus,
+.form-news textarea:focus {
     border-color: var(--cor-secundaria);
     background-color: var(--cor-fundo);
 }
@@ -571,19 +573,54 @@ footer {
     }
 }
 
-/* Mobile (até 900px) */
+/* Todos os celulares e tablets pequenos (até 900px) */
 @media (max-width: 900px) {
     header {
+        display: flex;
         flex-wrap: wrap;
-        gap: 10px;
-        padding: 10px 16px;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px 10px;
+        padding: 10px 14px;
+        min-height: auto;
+    }
+
+    .logo-area h1 {
+        font-size: 1.25rem;
+        white-space: nowrap;
+    }
+
+    .logo-area p {
+        font-size: 0.68rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 175px;
+    }
+
+    .acoes-usuario {
+        gap: 8px;
+    }
+
+    .acoes-usuario a {
+        font-size: 0.82rem;
+        gap: 5px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .acoes-usuario a i {
+        font-size: 0.95rem;
     }
 
     header nav {
         order: 3;
+        flex: 0 0 100%;
         width: 100%;
         border-top: 1px solid rgba(0, 0, 0, 0.08);
-        padding-top: 8px;
+        padding-top: 6px;
+        margin-top: 2px;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
@@ -594,37 +631,37 @@ footer {
     }
 
     header ul {
-        justify-content: flex-start;
-        gap: 18px;
+        display: flex;
+        flex-direction: row;
         flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 4px;
         width: max-content;
         padding-bottom: 2px;
     }
 
     header ul li a {
-        font-size: 0.95rem;
-        white-space: nowrap;
-        padding: 6px 2px;
         display: inline-block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+        padding: 6px 10px;
+        border-radius: 999px;
     }
 
-    .acoes-usuario {
-        gap: 14px;
-    }
-
-    .acoes-usuario a {
-        font-size: 0.9rem;
-        padding: 6px 4px;
+    header ul li a:hover {
+        background-color: rgba(67, 56, 202, 0.1);
     }
 
     main {
-        padding: 135px 16px 44px 16px;
+        padding: 124px 14px 40px 14px;
     }
 
     .inicio {
         grid-template-columns: 1fr;
         gap: 24px;
-        margin-bottom: 60px;
+        margin-bottom: 56px;
         text-align: center;
     }
 
@@ -634,11 +671,7 @@ footer {
     }
 
     .inicio-imagem img {
-        height: 280px;
-    }
-
-    .form-news {
-        flex-direction: column;
+        height: 240px;
     }
 
     .form-news .btn-principal {
@@ -649,24 +682,20 @@ footer {
 /* Celulares menores (até 480px) */
 @media (max-width: 480px) {
     .logo-area h1 {
-        font-size: 1.25rem;
+        font-size: 1.15rem;
     }
 
     .logo-area p {
-        font-size: 0.68rem;
-    }
-
-    .acoes-usuario {
-        gap: 10px;
+        display: none;
     }
 
     .acoes-usuario a {
-        font-size: 0.85rem;
-        gap: 5px;
+        font-size: 0.78rem;
+        padding: 5px 7px;
     }
 
     main {
-        padding: 128px 12px 36px 12px;
+        padding: 108px 12px 36px 12px;
     }
 
     .inicio-texto h2 {
@@ -678,7 +707,7 @@ footer {
     }
 
     .inicio-imagem img {
-        height: 220px;
+        height: 215px;
         border-radius: 12px;
     }
 
