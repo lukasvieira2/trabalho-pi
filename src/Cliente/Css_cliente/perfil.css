@@ -23,16 +23,23 @@
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
     background-color: var(--cor-principal);
     color: var(--cor-texto-principal);
+    width: 100%;
     max-width: 100%;
     overflow-x: hidden;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+img {
+    max-width: 100%;
+    display: block;
 }
 
 a {
@@ -44,16 +51,22 @@ a {
 /* Header */
 header {
     background-color: var(--cor-header);
-    min-height: 9vh;
+    min-height: 72px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 12px 6%;
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo-area {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .logo-area h1 {
@@ -94,13 +107,15 @@ header ul li a.ativo {
 .acoes-usuario {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
+    flex-shrink: 0;
 }
 
 .acoes-usuario a,
 .btn-sair {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     font-weight: 600;
     font-size: 0.95rem;
@@ -108,8 +123,10 @@ header ul li a.ativo {
     color: var(--cor-titulo-principal);
     border: 1px solid rgba(0, 0, 0, 0.08);
     padding: 9px 14px;
+    min-height: 40px;
     border-radius: 10px;
     cursor: pointer;
+    white-space: nowrap;
     transition: 0.2s ease;
 }
 
@@ -131,11 +148,11 @@ main.pagina-perfil {
     width: 100%;
     max-width: 1400px;
     margin: 0 auto;
-    padding: 130px 24px 60px 24px;
+    padding: 112px 24px 60px 24px;
 }
 
 .cabecalho-perfil {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
 }
 
 .badge-destaque {
@@ -151,7 +168,7 @@ main.pagina-perfil {
 
 .cabecalho-perfil h2 {
     font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: clamp(2rem, 3vw, 2.6rem);
+    font-size: clamp(1.85rem, 3vw, 2.6rem);
     font-weight: 800;
     color: var(--cor-titulo-principal);
     line-height: 1.15;
@@ -177,6 +194,7 @@ main.pagina-perfil {
     border-radius: 16px;
     padding: 28px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    min-width: 0;
 }
 
 .card-resumo-perfil {
@@ -208,7 +226,7 @@ main.pagina-perfil {
 .email-resumo {
     font-size: 0.95rem;
     color: var(--cor-texto-principal);
-    word-break: break-all;
+    word-break: break-word;
     margin-bottom: 20px;
 }
 
@@ -224,6 +242,7 @@ main.pagina-perfil {
     background-color: var(--cor-principal);
     color: var(--cor-titulo-principal);
     padding: 12px 14px;
+    min-height: 44px;
     border-radius: 10px;
     font-weight: 600;
     font-size: 0.95rem;
@@ -242,7 +261,7 @@ main.pagina-perfil {
     color: var(--cor-secundaria);
 }
 
-/* Formulário de Dados */
+/* Formulário e Pedidos */
 .card-dados-perfil h3 {
     font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.45rem;
@@ -254,6 +273,20 @@ main.pagina-perfil {
     font-size: 1rem;
     color: var(--cor-texto-principal);
     margin-bottom: 24px;
+}
+
+@media (min-width: 901px) {
+    .card-dados-perfil {
+        max-height: 620px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #lista-meus-pedidos {
+        flex: 1;
+        overflow-y: auto;
+        padding-right: 6px;
+    }
 }
 
 .form-perfil {
@@ -272,6 +305,7 @@ main.pagina-perfil {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
 }
 
 .campo-grupo label {
@@ -281,7 +315,10 @@ main.pagina-perfil {
 }
 
 .campo-grupo input {
-    padding: 13px 16px;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px 16px;
     border: 2px solid var(--cor-header);
     border-radius: 10px;
     font-size: 1rem;
@@ -302,6 +339,39 @@ main.pagina-perfil {
     cursor: not-allowed;
 }
 
+/* Botão Olhinho da Senha */
+.campo-senha-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.campo-senha-wrapper input {
+    width: 100%;
+    padding-right: 46px;
+}
+
+.btn-toggle-senha {
+    position: absolute;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: #71717a;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+}
+
+.btn-toggle-senha:hover {
+    color: var(--borda-painel, var(--cor-secundaria));
+}
+
 .acoes-form {
     display: flex;
     align-items: center;
@@ -314,12 +384,15 @@ main.pagina-perfil {
     background-color: var(--cor-secundaria);
     color: var(--cor-fundo);
     padding: 14px 28px;
+    min-height: 46px;
     border-radius: 10px;
     font-weight: 600;
     font-size: 1.05rem;
     border: none;
     cursor: pointer;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     transition: transform 0.2s, opacity 0.2s;
 }
 
@@ -351,7 +424,7 @@ main.pagina-perfil {
 /* Footer */
 footer {
     background-color: var(--cor-header);
-    padding: 60px 6% 24px 6%;
+    padding: 56px 6% 24px 6%;
     margin-top: 80px;
 }
 
@@ -359,9 +432,9 @@ footer {
     max-width: 1400px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 40px;
-    padding-bottom: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 36px;
+    padding-bottom: 36px;
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
@@ -395,10 +468,12 @@ footer {
     display: flex;
     align-items: center;
     gap: 10px;
+    word-break: break-word;
 }
 
 .footer-col p i {
     color: var(--cor-secundaria);
+    flex-shrink: 0;
 }
 
 .footer-bottom {
@@ -407,75 +482,126 @@ footer {
     font-size: 0.95rem;
 }
 
-/* Responsividade */
+/* Responsividade Mobile */
 @media (max-width: 900px) {
     header {
+        display: flex;
         flex-wrap: wrap;
-        gap: 15px;
-        padding: 15px 20px;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px 10px;
+        padding: 10px 14px;
+        min-height: auto;
+    }
+
+    .logo-area h1 {
+        font-size: 1.2rem;
+        white-space: nowrap;
+    }
+
+    .logo-area p {
+        font-size: 0.68rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 175px;
+    }
+
+    .acoes-usuario {
+        gap: 8px;
+    }
+
+    .acoes-usuario a,
+    .btn-sair {
+        font-size: 0.82rem;
+        padding: 6px 10px;
+        min-height: 36px;
+        gap: 6px;
     }
 
     header nav {
         order: 3;
+        flex: 0 0 100%;
         width: 100%;
-        border-top: 1px solid rgba(0, 0, 0, 0.1);
-        padding-top: 10px;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        padding-top: 6px;
+        margin-top: 2px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    header nav::-webkit-scrollbar {
+        display: none;
     }
 
     header ul {
-        justify-content: center;
-        gap: 15px;
-        flex-wrap: wrap;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 6px;
+        width: max-content;
+        padding-bottom: 2px;
+    }
+
+    header ul li a {
+        display: inline-block;
+        font-size: 0.88rem;
+        font-weight: 600;
+        white-space: nowrap;
+        padding: 6px 10px;
+        border-radius: 999px;
     }
 
     main.pagina-perfil {
-        padding-top: 170px;
+        padding: 118px 14px 40px 14px;
     }
 
     .grid-perfil,
     .linha-campos {
         grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card-resumo-perfil,
+    .card-dados-perfil {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .btn-principal {
+        width: 100%;
     }
 }
-/* Botão Olhinho da Senha */
-.campo-senha-wrapper {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-}
 
-.campo-senha-wrapper input {
-    width: 100%;
-    padding-right: 46px;
-}
+@media (max-width: 480px) {
+    .logo-area h1 {
+        font-size: 1.12rem;
+    }
 
-.btn-toggle-senha {
-    position: absolute;
-    right: 14px;
-    background: transparent;
-    border: none;
-    color: #71717a;
-    cursor: pointer;
-    font-size: 1rem;
-    padding: 4px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s ease;
-}
+    .logo-area p {
+        display: none;
+    }
 
-.btn-toggle-senha:hover {
-    color: var(--borda-painel, var(--cor-secundaria));
-}
-.card-dados-perfil {
-    max-height: 620px;
-    display: flex;
-    flex-direction: column;
-}
+    .acoes-usuario a,
+    .btn-sair {
+        font-size: 0.78rem;
+        padding: 6px 8px;
+    }
 
-#lista-meus-pedidos {
-    flex: 1;
-    overflow-y: auto;
-    padding-right: 6px;
+    main.pagina-perfil {
+        padding: 106px 12px 36px 12px;
+    }
+
+    footer {
+        padding: 40px 16px 20px 16px;
+        margin-top: 56px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
 }

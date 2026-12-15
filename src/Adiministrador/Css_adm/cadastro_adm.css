@@ -26,13 +26,20 @@
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
     background-color: var(--cor-principal);
     color: var(--cor-texto-principal);
+    width: 100%;
     max-width: 100%;
     overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
 }
 
 a {
@@ -44,16 +51,22 @@ a {
 /* Header */
 header {
     background-color: var(--cor-header);
-    min-height: 9vh;
+    min-height: 72px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 12px 6%;
     position: sticky;
     top: 0;
+    left: 0;
     width: 100%;
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo-area {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .logo-area h1 {
@@ -94,6 +107,7 @@ header ul li a:hover {
     display: flex;
     align-items: center;
     gap: 25px;
+    flex-shrink: 0;
 }
 
 .acoes-usuario a {
@@ -102,6 +116,7 @@ header ul li a:hover {
     gap: 8px;
     font-weight: 600;
     font-size: 1rem;
+    white-space: nowrap;
 }
 
 .acoes-usuario a i {
@@ -119,6 +134,7 @@ header ul li a:hover {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    width: 100%;
 }
 
 /* Área Central */
@@ -131,7 +147,7 @@ header ul li a:hover {
     padding: 40px 4%;
     background-image:
         linear-gradient(90deg, rgba(8, 11, 18, 0.12) 0%, rgba(8, 11, 18, 0.45) 55%, rgba(8, 11, 18, 0.78) 100%),
-        url("../../Img/Jovem\ Caminhando\ no\ Beco\ Chuvoso.png");
+        url("../../Img/Jovem Caminhando no Beco Chuvoso.png");
     background-size: cover;
     background-position: 18% top;
     background-repeat: no-repeat;
@@ -150,6 +166,7 @@ header ul li a:hover {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
     color: var(--cor-fundo);
+    min-width: 0;
 }
 
 /* Coluna Esquerda da Caixa */
@@ -162,6 +179,7 @@ header ul li a:hover {
     justify-content: center;
     text-align: center;
     gap: 16px;
+    min-width: 0;
 }
 
 .badge-adm-lateral {
@@ -195,6 +213,7 @@ header ul li a:hover {
 .btn-outline-destaque {
     margin-top: 8px;
     padding: 13px 22px;
+    min-height: 44px;
     border: 1.5px solid var(--borda-painel);
     color: var(--borda-painel);
     font-size: 0.85rem;
@@ -202,6 +221,9 @@ header ul li a:hover {
     letter-spacing: 0.5px;
     border-radius: 4px;
     background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .btn-outline-destaque:hover {
@@ -216,6 +238,7 @@ header ul li a:hover {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
 }
 
 .auth-titulo-bloco {
@@ -224,7 +247,7 @@ header ul li a:hover {
 
 .auth-titulo-bloco h2 {
     font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 2rem;
+    font-size: clamp(1.65rem, 3vw, 2rem);
     font-weight: 800;
     color: var(--cor-fundo);
     line-height: 1.1;
@@ -250,6 +273,7 @@ header ul li a:hover {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
 }
 
 .campo-adm label {
@@ -261,6 +285,8 @@ header ul li a:hover {
 .form-auth input,
 .form-auth select {
     width: 100%;
+    min-width: 0;
+    min-height: 46px;
     padding: 13px 16px;
     background-color: var(--superficie-campo);
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -298,6 +324,7 @@ header ul li a:hover {
     color: #090C12;
     border: none;
     padding: 14px 16px;
+    min-height: 46px;
     border-radius: 4px;
     font-size: 0.88rem;
     font-weight: 800;
@@ -319,6 +346,7 @@ header ul li a:hover {
     color: var(--cor-fundo);
     border: none;
     padding: 14px 16px;
+    min-height: 46px;
     border-radius: 4px;
     font-size: 0.88rem;
     font-weight: 800;
@@ -340,6 +368,7 @@ header ul li a:hover {
     padding: 18px 6%;
     color: var(--cor-texto-principal);
     font-size: 0.9rem;
+    width: 100%;
 }
 
 .footer-login-conteudo {
@@ -352,57 +381,166 @@ header ul li a:hover {
     gap: 10px;
 }
 
-/* Responsividade */
+/* Responsividade - Página Inteira no Mobile / Tablet */
 @media (max-width: 900px) {
     header {
+        display: flex;
         flex-wrap: wrap;
-        gap: 15px;
-        padding: 15px 20px;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px 10px;
+        padding: 10px 14px;
+        min-height: auto;
+    }
+
+    .logo-area h1 {
+        font-size: 1.2rem;
+        white-space: nowrap;
+    }
+
+    .logo-area p {
+        font-size: 0.68rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 175px;
+    }
+
+    .acoes-usuario {
+        gap: 10px;
+    }
+
+    .acoes-usuario a {
+        font-size: 0.85rem;
+        gap: 5px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        background-color: rgba(255, 255, 255, 0.55);
     }
 
     header nav {
         order: 3;
+        flex: 0 0 100%;
         width: 100%;
-        border-top: 1px solid rgba(0, 0, 0, 0.1);
-        padding-top: 10px;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        padding-top: 6px;
+        margin-top: 2px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    header nav::-webkit-scrollbar {
+        display: none;
     }
 
     header ul {
-        justify-content: center;
-        gap: 15px;
-        flex-wrap: wrap;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 6px;
+        width: max-content;
+        padding-bottom: 2px;
+    }
+
+    header ul li a {
+        display: inline-block;
+        font-size: 0.88rem;
+        font-weight: 600;
+        white-space: nowrap;
+        padding: 6px 10px;
+        border-radius: 999px;
     }
 
     .auth-hero {
         justify-content: center;
-        padding: 24px 16px;
+        align-items: stretch;
+        padding: 20px 14px;
+        background-position: center top;
+        background-image:
+            linear-gradient(180deg, rgba(8, 11, 18, 0.55) 0%, rgba(8, 11, 18, 0.86) 100%),
+            url("../../Img/Jovem Caminhando no Beco Chuvoso.png");
     }
 
     .auth-split-box {
         grid-template-columns: 1fr;
         max-width: 100%;
         min-height: auto;
+        border-radius: 10px;
     }
 
     .auth-side-panel {
         border-right: none;
-        border-bottom: 1px solid rgba(155, 246, 238, 0.55);
-        padding: 28px 20px;
+        border-bottom: 1px solid rgba(155, 246, 238, 0.45);
+        padding: 24px 18px;
+        gap: 10px;
+    }
+
+    .auth-side-panel h2 {
+        font-size: 1.2rem;
+    }
+
+    .auth-side-panel p {
+        font-size: 0.9rem;
+    }
+
+    .btn-outline-destaque {
+        width: 100%;
+        margin-top: 4px;
     }
 
     .auth-form-panel {
         min-height: auto;
-        padding: 28px 20px;
-        gap: 16px;
+        padding: 24px 18px;
+        gap: 14px;
     }
 
     .botoes-auth {
         grid-template-columns: 1fr;
+        gap: 10px;
     }
 
     .footer-login-conteudo {
         flex-direction: column;
         text-align: center;
         gap: 8px;
+    }
+}
+
+/* Celulares menores (até 480px) */
+@media (max-width: 480px) {
+    .logo-area h1 {
+        font-size: 1.12rem;
+    }
+
+    .logo-area p {
+        display: none;
+    }
+
+    .acoes-usuario a {
+        font-size: 0.78rem;
+        padding: 5px 7px;
+    }
+
+    .auth-hero {
+        padding: 14px 10px;
+    }
+
+    .auth-side-panel,
+    .auth-form-panel {
+        padding: 18px 14px;
+    }
+
+    .form-auth input,
+    .form-auth select {
+        font-size: 16px;
+        padding: 12px 14px;
+    }
+
+    .login-footer {
+        padding: 14px 12px;
+        font-size: 0.84rem;
     }
 }

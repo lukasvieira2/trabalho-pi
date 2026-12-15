@@ -1,6 +1,7 @@
 .opcoes-pagamento {
     display: grid;
     gap: 12px;
+    min-width: 0;
 }
 
 .opcao-pagamento {
@@ -12,6 +13,8 @@
     border-radius: 8px;
     background: var(--cor-fundo);
     cursor: pointer;
+    min-width: 0;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .opcao-pagamento:has(input:checked) {
@@ -22,6 +25,9 @@
 .opcao-pagamento input {
     margin-top: 4px;
     accent-color: var(--cor-destaque);
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
 }
 
 .opcao-pagamento strong {
@@ -32,6 +38,8 @@
 
 .opcao-pagamento span {
     font-size: 0.88rem;
+    line-height: 1.4;
+    display: block;
 }
 
 .painel-pix,
@@ -42,6 +50,7 @@
     border: 1px solid rgba(70, 69, 84, 0.16);
     border-radius: 8px;
     background: var(--cor-fundo);
+    min-width: 0;
 }
 
 .painel-pix[hidden],
@@ -60,6 +69,8 @@
 
 .box-qrcode canvas,
 .box-qrcode img {
+    max-width: 100%;
+    height: auto;
     padding: 10px;
     border: 1px solid rgba(70, 69, 84, 0.16);
     border-radius: 8px;
@@ -79,15 +90,19 @@
 
 .botao-copiar-pix {
     margin-top: 8px;
-    padding: 8px 14px;
+    padding: 10px 16px;
+    min-height: 44px;
     border: 0;
     border-radius: 6px;
     background: var(--cor-fundo-icone);
     color: var(--cor-destaque);
     font: inherit;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 700;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .botao-copiar-pix:hover {
@@ -104,7 +119,8 @@
     display: grid;
     gap: 6px;
     color: var(--cor-texto);
-    font-size: 0.82rem;
+    font-size: 0.85rem;
+    min-width: 0;
 }
 
 .campo-cartao:first-child,
@@ -115,10 +131,11 @@
 .campo-cartao input,
 .campo-cartao select {
     width: 100%;
-    min-height: 40px;
-    padding: 8px 10px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
     border: 1px solid #d5d1c9;
-    border-radius: 4px;
+    border-radius: 6px;
     background: var(--cor-fundo);
     color: var(--cor-texto);
     font: inherit;
@@ -132,6 +149,7 @@
     border-top: 1px solid rgba(70, 69, 84, 0.14);
     font-size: 0.84rem;
     color: var(--cor-texto);
+    word-break: break-word;
 }
 
 .info-bancaria strong {
@@ -147,6 +165,7 @@
     background: var(--cor-destaque);
     color: var(--cor-fundo);
     font: inherit;
+    font-size: 0.96rem;
     font-weight: 700;
     cursor: pointer;
 }
@@ -157,13 +176,37 @@
 
 .resumo-pagamento {
     align-self: start;
+    min-width: 0;
 }
 
 .status-pagamento {
     margin-top: 12px;
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     font-weight: 700;
     text-align: center;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 768px) {
+    .opcao-pagamento {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .painel-pix,
+    .painel-boleto,
+    .dados-cartao {
+        padding: 14px;
+    }
+
+    .campo-cartao input,
+    .campo-cartao select {
+        font-size: 16px;
+    }
+
+    .botao-copiar-pix {
+        width: 100%;
+    }
 }
 
 @media (max-width: 520px) {
@@ -175,5 +218,12 @@
     .campo-cartao:nth-child(2) {
         grid-column: auto;
     }
-}
 
+    .opcao-pagamento strong {
+        font-size: 0.95rem;
+    }
+
+    .opcao-pagamento span {
+        font-size: 0.84rem;
+    }
+}
