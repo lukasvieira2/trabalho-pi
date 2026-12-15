@@ -319,10 +319,10 @@ let descontoAtual = 0;
 // 1. Mostra no carrinho apenas os cupons que o ADM ativou
 function carregarCuponsAtivosNoCarrinho() {
     const listaContainer = document.getElementById('cupons-ativos-lista') 
-    if (!listaContainer) return;
+    if (!listaContainer) return
 
     const todosCupons = JSON.parse(localStorage.getItem('streetpulse_cupons')) || []
-    const cuponsAtivos = todosCupons.filter(c => c.ativo === true);
+    const cuponsAtivos = todosCupons.filter(c => c.ativo === true)
 
     if (cuponsAtivos.length === 0) {
         listaContainer.innerHTML = '<small>Nenhum cupom promocional ativo no momento.</small>'
