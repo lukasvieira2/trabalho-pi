@@ -26,6 +26,20 @@ window.addEventListener('DOMContentLoaded', () => {
         currency: 'BRL'
     })
 
+    function obterCaminhoPedidosCliente() {
+        const pathname = window.location.pathname.replace(/\\/g, '/').toLowerCase()
+        if (pathname.includes('/pag_cliente/')) {
+            return 'meus_pedidos.html'
+        }
+        if (pathname.includes('/cliente/')) {
+            return 'pag_cliente/meus_pedidos.html'
+        }
+        if (pathname.includes('/pag/')) {
+            return '../Cliente/pag_cliente/meus_pedidos.html'
+        }
+        return 'src/Cliente/pag_cliente/meus_pedidos.html'
+    }
+
     function lerJsonSeguro(chave, fallback) {
         try {
             const raw = localStorage.getItem(chave)
@@ -315,59 +329,82 @@ window.addEventListener('DOMContentLoaded', () => {
     })
 
     function concluirPagamento() {
-        const formaSelecionada = document.querySelector('input[name="forma-pagamento"]:checked')?.value || 'Pix'
-        const modalidadeCartao = tipoCartao?.value || 'Crédito'
-        const clienteLogado = lerSessionJsonSeguro('streetPulseClienteLogado', {})
-        const pedidos = lerJsonSeguro('streetPulsePedidos', [])
-        const rotuloPagamento = formaSelecionada === 'Cartão'
-            ? `Cartão (${modalidadeCartao})`
-            : formaSelecionada
+        try {
+            const formaSelecionada = document.querySelector('input[name="forma-pagamento"]:checked')?.value || 'Pix'
+            const modalidadeCartao = tipoCartao?.value || 'Crédito'
+            const clienteLogado = lerSessionJsonSeguro('streetPulseClienteLogado', {})
+            const pedidos = lerJsonSeguro('streetPulsePedidos', [])
+            const rotuloPagamento = formaSelecionada === 'Cartão'
+                ? `Cartão (${modalidadeCartao})`
+                : formaSelecionada
 
-        const itensArray = Array.isArray(carrinho) ? carrinho : []
-        const itensDetalhados = itensArray.map((item) => ({
-            codigo: item?.codigo || '',
-            nome: item?.nome || 'Produto',
-            quantidade: Number(item?.quantidade || item?.qtd || 1),
-            preco: Number(item?.preco || item?.valor || 0),
-            imagem: item?.imagem || item?.img || item?.foto || ''
-        }))
+            const itensArray = Array.isArray(carrinho) ? carrinho : []
+            const itensDetalhados = itensArray.map((item) => ({
+                codigo: item?.codigo || '',
+                nome: item?.nome || 'Produto',
+                quantidade: Number(item?.quantidade || item?.qtd || 1),
+                preco: Number(item?.preco || item?.valor || 0),
+                imagem: item?.imagem || item?.img || item?.foto || ''
+            }))
 
-        const novoPedido = {
-            codigo: `#SP-${Math.floor(1000 + Math.random() * 9000)}`,
-            cliente: clienteLogado.nome || clienteLogado.email || 'Cliente Street Pulse',
-            itens: itensDetalhados.map((item) => `${item.quantidade}x ${item.nome}`).join(', '),
-            itensDetalhados,
-            subtotal,
-            frete: valorFrete,
-            prazo: freteSalvo?.prazo || (freteSalvo?.modalidade === 'retirada' ? 'Retirada em Asa Sul - Brasília/DF' : ''),
-            detalhesFrete: freteSalvo,
-            cupom: codigoCupom || null,
-            desconto: valorDesconto,
-            total: totalGeral,
-            pagamento: rotuloPagamento,
-            status: 'pendente',
-            data: new Date().toLocaleDateString('pt-BR')
+            const novoPedido = {
+                id: Date.now(),
+                codigo: `#SP-${Math.floor(1000 + Math.random() * 9000)}`,
+                cliente: clienteLogado.nome || clienteLogado.email || 'Cliente Street Pulse',
+                emailCliente: clienteLogado.email || '',
+                itens: itensDetalhados.map((item) => `${item.quantidade}x ${item.nome}`).join(', '),
+                itensDetalhados,
+                subtotal,
+                frete: valorFrete,
+                prazo: freteSalvo?.prazo || (freteSalvo?.modalidade === 'retirada' ? 'Retirada em Asa Sul - Brasília/DF' : ''),
+                detalhesFrete: freteSalvo,
+                cupom: codigoCupom || null,
+                desconto: valorDesconto,
+                total: totalGeral,
+                pagamento: rotuloPagamento,
+                formaPagamento: rotuloPagamento,
+                status: 'pendente',
+                data: new Date().toLocaleDateString('pt-BR'),
+                dataHora: new Date().toLocaleString('pt-BR')
+            }
+
+            const listaAtualizada = Array.isArray(pedidos) ? pedidos : []
+            listaAtualizada.unshift(novoPedido)
+            localStorage.setItem('streetPulsePedidos', JSON.stringify(listaAtualizada))
+            localStorage.setItem('streetPulseUltimoPedido', JSON.stringify(novoPedido))
+            baixarEstoqueProdutos(itensArray)
+            localStorage.removeItem('streetPulseCarrinho')
+            localStorage.removeItem('streetPulseFrete')
+            localStorage.removeItem('streetPulseCupomAplicado')
+            localStorage.removeItem('streetPulseDescontoCupom')
+
+            if (boxTimer) boxTimer.hidden = true
+            if (statusPagamento) {
+                statusPagamento.style.color = '#006A61'
+                statusPagamento.textContent = 'Pagamento realizado! Redirecionando para seus pedidos...'
+            }
+            if (botaoConfirmar) botaoConfirmar.disabled = true
+            if (botaoConfirmarAgora) botaoConfirmarAgora.disabled = true
+        } catch (erro) {
+            console.error('Erro ao registrar pedido:', erro)
         }
 
-        pedidos.unshift(novoPedido)
-        localStorage.setItem('streetPulsePedidos', JSON.stringify(pedidos))
-        baixarEstoqueProdutos(itensArray)
-        localStorage.removeItem('streetPulseCarrinho')
-        localStorage.removeItem('streetPulseFrete')
-        localStorage.removeItem('streetPulseCupomAplicado')
-
-        if (boxTimer) boxTimer.hidden = true
-        if (statusPagamento) {
-            statusPagamento.style.color = '#006A61'
-            statusPagamento.textContent = 'Pagamento realizado'
-        }
-        if (botaoConfirmar) botaoConfirmar.disabled = true
-        if (botaoConfirmarAgora) botaoConfirmarAgora.disabled = true
-
-        window.location.href = '../indexCliente.html'
+        window.location.href = obterCaminhoPedidosCliente()
     }
 
-    botaoConfirmar?.addEventListener('click', () => {
+    // Intercepta qualquer clique nos botões de confirmar pagamento ou submissão de formulário
+    document.addEventListener('click', (evento) => {
+        const alvo = evento.target.closest('#btn-confirmar-pagamento, #btn-confirmar-agora, button[type="submit"]')
+        if (!alvo) return
+
+        evento.preventDefault()
+        evento.stopPropagation()
+
+        if (alvo.id === 'btn-confirmar-agora') {
+            concluirPagamento()
+            return
+        }
+
         const formaSelecionada = document.querySelector('input[name="forma-pagamento"]:checked')?.value || 'Pix'
         const modalidadeCartao = tipoCartao?.value || 'Crédito'
 
@@ -379,8 +416,10 @@ window.addEventListener('DOMContentLoaded', () => {
             return
         }
 
-        if (formaSelecionada === 'Cartão' && dadosCartao) {
-            const camposCartao = Array.from(dadosCartao.querySelectorAll('input'))
+        if (formaSelecionada === 'Cartão' && dadosCartao && !dadosCartao.hidden) {
+            const camposCartao = Array.from(dadosCartao.querySelectorAll('input')).filter(
+                (campo) => campo.offsetParent !== null && !campo.disabled
+            )
             const algumVazio = camposCartao.some((campo) => !campo.value.trim())
             if (algumVazio) {
                 if (statusPagamento) {
@@ -392,11 +431,7 @@ window.addEventListener('DOMContentLoaded', () => {
         }
 
         concluirPagamento()
-    })
-
-    botaoConfirmarAgora?.addEventListener('click', () => {
-        concluirPagamento()
-    })
+    }, true)
 
     atualizarSecaoPagamento()
 })
