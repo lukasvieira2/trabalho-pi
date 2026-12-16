@@ -98,22 +98,22 @@
         </section>
 
         <!-- Formulário de Contato -->
-        <section id="mensagem" class="newsletter-card">
+        <section id="atendimento-whatsapp" class="newsletter-card">
             <div class="icone-news">
-                <i class="fa-regular fa-paper-plane"></i>
+                <i class="fa-brands fa-whatsapp"></i>
             </div>
-            <h2>Envie sua mensagem</h2>
-            <p>
-                Preencha os campos abaixo com seu nome, e-mail e o assunto da sua dúvida.
-            </p>
+            <h2>Tire suas dúvidas no WhatsApp</h2>
+            <p>Deixe seu nome, seu e-mail e sua pergunta para falar com a gente e tirar dúvidas.</p>
 
-            <form class="form-contato" action="#" method="post">
-                <input type="text" name="nome" placeholder="Seu nome completo" required>
-                <input type="email" name="email" placeholder="Seu e-mail" required>
-                <input type="text" name="assunto" placeholder="Assunto (ex: Pedido, Troca, Dúvida)" required>
-                <textarea name="mensagem" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
-                <button type="submit" class="btn-principal">Enviar Mensagem</button>
+            <form class="form-news" id="formWhatsapp" style="flex-direction: column; gap: 10px;">
+                <input type="text" id="nomeWhatsapp" name="nome" placeholder="Seu nome" required>
+                <input type="email" id="emailWhatsapp" name="email" placeholder="Seu e-mail (exemplo@email.com)" required>
+                <textarea id="perguntaWhatsapp" name="pergunta" rows="3" placeholder="Escreva sua pergunta ou dúvida..." required></textarea>
+                <button type="submit" class="btn-principal">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar dúvida no WhatsApp
+                </button>
             </form>
+            <p id="avisoWhatsapp" style="margin-top: 10px; font-size: 0.9rem;"></p>
         </section>
     </main>
 
