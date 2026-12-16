@@ -2,7 +2,7 @@
     const PERMISSOES_POR_CARGO = {
         total: ["usuarios", "produtos", "drops", "cupons", "pedidos", "faturamento", "equipe"],
         gerente: ["produtos", "drops", "cupons", "pedidos"],
-        estoque: ["cupons"],
+        estoque: ["cupons", "produtos"],
         atendimento: ["pedidos"]
     }
 
